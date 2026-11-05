@@ -1,0 +1,22 @@
+# 本地环境与凭据
+.venv/
+venv/
+.env
+.env.*
+.runtime/
+__pycache__/
+*.py[cod]
+.mplconfig/
+
+# 大模型和第三方代码
+model_weights/
+external/
+data/released_data.json
+
+# 新复现结果，已有实验结果保留
+artifacts/*_repro*/
+data/*_repro.json
+output/repro_analysis/
+.execution.lock
+.controller/
+*.tmp

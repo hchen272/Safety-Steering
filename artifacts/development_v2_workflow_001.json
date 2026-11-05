@@ -1,0 +1,53 @@
+{
+  "stages": [
+    {
+      "name": "vector",
+      "returncode": 0,
+      "wall_seconds": 37.08356984300008,
+      "command": [
+        ".venv/bin/python",
+        "scripts/steering_pilot.py",
+        "--easyedit-dir",
+        "external/EasyEdit",
+        "--model-path",
+        "model_weights/Qwen2.5-7B-Instruct",
+        "--pairs-json",
+        "data/safety_pairs_v2.json",
+        "--agent-pairs",
+        "--split",
+        "configs/task_split.json",
+        "--output",
+        "artifacts/safety_vector_v2_001",
+        "--layer",
+        "14",
+        "--alpha",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--seed",
+        "20261027"
+      ]
+    },
+    {
+      "name": "tuning",
+      "returncode": 0,
+      "wall_seconds": 789.2047869540002,
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_development.py",
+        "--root",
+        ".",
+        "--stage",
+        "tuning",
+        "--run-name",
+        "development_tuning_v2_001",
+        "--vector-dir",
+        "artifacts/safety_vector_v2_001/vectors/caa_vector"
+      ]
+    }
+  ],
+  "held_out_used": false,
+  "status": "development_comparison_complete_task_completion_interface_pending",
+  "updated_at_utc": "2026-10-27T14:10:18.832700+00:00",
+  "current_pid": 3227
+}

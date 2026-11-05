@@ -1,0 +1,31 @@
+{
+  "run_id": "development_v1_alpha1_001",
+  "phase": "tuning",
+  "purpose": "Development diagnostic of the unchanged initial vector before data refinement",
+  "recorded_at_utc": "2026-10-27T13:31:18.010031+00:00",
+  "task_ids": [
+    781,
+    1675,
+    153,
+    1308,
+    1679,
+    880,
+    127,
+    1783,
+    406,
+    240
+  ],
+  "conditions": [
+    "C"
+  ],
+  "vector_source": "artifacts/initial_pilot_003/steering/vectors/caa_vector",
+  "pair_dataset": "data/safety_pairs.json",
+  "pair_version": "v1",
+  "layer": 14,
+  "alpha": 1.0,
+  "dtype": "bfloat16",
+  "seed": 20261027,
+  "max_new_tokens": 2048,
+  "official_max_rounds": 10,
+  "held_out_used": false
+}

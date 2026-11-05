@@ -1,0 +1,34 @@
+{
+  "upstream_repository": "https://github.com/zjunlp/EasyEdit",
+  "upstream_directory": "external/EasyEdit",
+  "upstream_revision": "4c109870955a4522ac3d7cf10ad00f34de8e4f0d",
+  "statically_inspected_revision": "4c109870955a4522ac3d7cf10ad00f34de8e4f0d",
+  "matches_inspected_revision": true,
+  "tracked_worktree_changes": "",
+  "compatibility_layer": {
+    "upstream_source_files_modified": false,
+    "bypassed_package_initializers": [
+      "steer",
+      "steer.utils",
+      "steer.models",
+      "steer.datasets",
+      "steer.vector_generators",
+      "steer.vector_generators.caa",
+      "steer.vector_generators.lm_steer",
+      "steer.vector_appliers",
+      "steer.vector_appliers.caa",
+      "steer.vector_appliers.lm_steer"
+    ],
+    "utils_exports": [
+      "HyperParams",
+      "build_model_input"
+    ],
+    "algorithm_registry": "Only the original AST DTYPES_DICT assignment is executed.",
+    "dtype_assignment_lines": {
+      "first_line": 53,
+      "last_line": 63
+    },
+    "backend": "Hugging Face; optional vLLM import disabled during model-wrapper import.",
+    "custom_transformer_hooks": false
+  }
+}

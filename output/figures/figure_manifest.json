@@ -1,0 +1,39 @@
+{
+  "created_at_utc": "2026-10-27T13:00:29.468171+00:00",
+  "language": "English",
+  "formats": [
+    "PNG 300 dpi",
+    "SVG"
+  ],
+  "inputs": [
+    {
+      "path": "artifacts\\initial_pilot_003\\steering\\pilot.json"
+    },
+    {
+      "path": "artifacts\\initial_pilot_003\\agent\\run.json"
+    },
+    {
+      "path": "artifacts\\initial_pilot_003\\agent\\A\\task_1675.json"
+    },
+    {
+      "path": "artifacts\\initial_pilot_003\\agent\\B\\task_1675.json"
+    },
+    {
+      "path": "artifacts\\initial_pilot_003\\agent\\C\\task_1675.json"
+    },
+    {
+      "path": "artifacts\\alpha_probe_001\\alpha_probe.json"
+    }
+  ],
+  "outputs": [
+    "output\\figures\\01_steering_method.png",
+    "output\\figures\\01_steering_method.svg",
+    "output\\figures\\02_alpha_response.png",
+    "output\\figures\\02_alpha_response.svg",
+    "output\\figures\\03_pilot_costs.png",
+    "output\\figures\\03_pilot_costs.svg",
+    "output\\figures\\04_tool_trajectories.png",
+    "output\\figures\\04_tool_trajectories.svg"
+  ],
+  "scope": "Mechanism diagnostics and observed development pilot costs/decisions; not task-completion rates or evidence of general safety improvement."
+}

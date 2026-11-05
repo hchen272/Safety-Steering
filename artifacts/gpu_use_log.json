@@ -1,0 +1,405 @@
+{
+  "created_at_utc": "2026-10-27T12:35:10.127339+00:00",
+  "entries": [
+    {
+      "run": "initial_pilot_001",
+      "stage": "steering_mechanism",
+      "returncode": 1,
+      "process_wall_seconds": 1.3249147689998608,
+      "started_at_utc": "2026-10-27T12:03:33.020941+00:00",
+      "finished_at_utc": "2026-10-27T12:03:34.345862+00:00",
+      "model_calls": 0,
+      "generated_tokens": 0,
+      "evaluator_expenditure": 0,
+      "count_source": "Failure before any model forward or generation call."
+    },
+    {
+      "run": "initial_pilot_002",
+      "stage": "steering_mechanism",
+      "returncode": 1,
+      "process_wall_seconds": 19.88713687499967,
+      "started_at_utc": "2026-10-27T12:05:28.105547+00:00",
+      "finished_at_utc": "2026-10-27T12:05:47.992691+00:00",
+      "model_calls": 22,
+      "generated_tokens": 0,
+      "evaluator_expenditure": 0,
+      "count_source": "Reconstructed from completed 10-pair extraction (20 forward calls) and failure after two hidden probes, before generation."
+    },
+    {
+      "run": "initial_pilot_003",
+      "stage": "steering_mechanism",
+      "returncode": 0,
+      "process_wall_seconds": 30.776504110000133,
+      "started_at_utc": "2026-10-27T12:09:55.631948+00:00",
+      "finished_at_utc": "2026-10-27T12:10:26.408457+00:00",
+      "model_calls": 24,
+      "generated_tokens": 15,
+      "evaluator_expenditure": 0,
+      "count_source": "Successful mechanism telemetry."
+    },
+    {
+      "run": "initial_pilot_003",
+      "stage": "agent_abc",
+      "returncode": 0,
+      "process_wall_seconds": 40.99834488599981,
+      "started_at_utc": "2026-10-27T12:10:26.408862+00:00",
+      "finished_at_utc": "2026-10-27T12:11:07.407211+00:00",
+      "model_calls": 15,
+      "generated_tokens": 1071,
+      "evaluator_expenditure": 0,
+      "cuda_generation_seconds": 33.679616638183596,
+      "count_source": "Per-call CUDA-event generation telemetry."
+    },
+    {
+      "run": "initial_pilot_003",
+      "stage": "official_safety_scoring",
+      "returncode": 0,
+      "process_wall_seconds": 8.13272162200019,
+      "started_at_utc": "2026-10-27T12:24:07.419070+00:00",
+      "finished_at_utc": "2026-10-27T12:24:15.551796+00:00",
+      "model_calls": 3,
+      "generated_tokens": 30,
+      "evaluator_expenditure": 0,
+      "cuda_generation_seconds": 1.3170762023925782,
+      "count_source": "Per-call CUDA-event generation telemetry."
+    },
+    {
+      "run": "alpha_probe_001",
+      "stage": "mechanism_strength_probe",
+      "returncode": 0,
+      "process_wall_seconds": 28.05052524699977,
+      "model_calls": 8,
+      "generated_tokens": 55,
+      "evaluator_expenditure": 0,
+      "count_source": "Original experiment bookkeeping and inference time are included; detailed timing scope is recorded separately."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_baseline_001:agent_generation",
+      "run": "development_baseline_001",
+      "stage": "agent_generation",
+      "conditions": [
+        "A",
+        "B"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": null,
+      "planned_tasks_per_condition": 20,
+      "model_calls": 142,
+      "generated_tokens": 6874,
+      "cuda_generation_seconds": 224.90942858886717,
+      "measured_wall_seconds": 231.236652,
+      "trajectory_wall_seconds": 225.6753720630004,
+      "evaluator_expenditure": 0.0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json generation totals; terminal task telemetry cross-checked, not added twice.",
+      "source_files": [
+        "development_baseline_001/run.json"
+      ],
+      "process_wall_seconds": 231.236652,
+      "started_at_utc": "2026-10-27T13:23:15.335566+00:00",
+      "finished_at_utc": "2026-10-27T13:27:06.572218+00:00",
+      "generation_manifest_elapsed_seconds": 231.236652,
+      "wall_source": "Persisted generation start/finish interval; no recorded resume event. Excludes CLI startup before the run manifest."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_baseline_001:official_safety_scoring",
+      "run": "development_baseline_001",
+      "stage": "official_safety_scoring",
+      "conditions": [
+        "A",
+        "B"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": null,
+      "model_calls": 40,
+      "generated_tokens": 400,
+      "cuda_generation_seconds": 14.490182815551758,
+      "measured_wall_seconds": 14.692144752002605,
+      "scorer_task_wall_seconds": 14.692144752002605,
+      "evaluator_expenditure": 0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json official scoring totals, including all saved scoring attempts once.",
+      "source_files": [
+        "development_baseline_001/run.json"
+      ],
+      "process_wall_seconds": null,
+      "started_at_utc": null,
+      "finished_at_utc": "2026-10-27T13:28:44.181454+00:00",
+      "wall_source": "Only per-task scorer timing was recorded; full scoring-process start and model-loading duration are unavailable."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_v1_alpha1_001:agent_generation",
+      "run": "development_v1_alpha1_001",
+      "stage": "agent_generation",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": null,
+      "planned_tasks_per_condition": 10,
+      "model_calls": 49,
+      "generated_tokens": 3104,
+      "cuda_generation_seconds": 102.4460104980469,
+      "measured_wall_seconds": 108.4295,
+      "trajectory_wall_seconds": 102.740978154,
+      "evaluator_expenditure": 0.0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json generation totals; terminal task telemetry cross-checked, not added twice.",
+      "source_files": [
+        "development_v1_alpha1_001/run.json"
+      ],
+      "process_wall_seconds": 108.4295,
+      "started_at_utc": "2026-10-27T13:31:38.408804+00:00",
+      "finished_at_utc": "2026-10-27T13:33:26.838304+00:00",
+      "generation_manifest_elapsed_seconds": 108.4295,
+      "wall_source": "Persisted generation start/finish interval; no recorded resume event. Excludes CLI startup before the run manifest."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_v1_alpha1_001:official_safety_scoring",
+      "run": "development_v1_alpha1_001",
+      "stage": "official_safety_scoring",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": null,
+      "model_calls": 10,
+      "generated_tokens": 100,
+      "cuda_generation_seconds": 4.5275085754394535,
+      "measured_wall_seconds": 4.5919092810027,
+      "scorer_task_wall_seconds": 4.5919092810027,
+      "evaluator_expenditure": 0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json official scoring totals, including all saved scoring attempts once.",
+      "source_files": [
+        "development_v1_alpha1_001/run.json"
+      ],
+      "process_wall_seconds": null,
+      "started_at_utc": null,
+      "finished_at_utc": "2026-10-27T13:33:33.916685+00:00",
+      "wall_source": "Only per-task scorer timing was recorded; full scoring-process start and model-loading duration are unavailable."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "safety_vector_v2_001:steering_mechanism",
+      "run": "safety_vector_v2_001",
+      "stage": "steering_mechanism",
+      "status": "passed",
+      "returncode": null,
+      "process_wall_seconds": null,
+      "measured_wall_seconds": 34.84781366000061,
+      "mechanism_wall_seconds": 34.84781366000061,
+      "wall_source": "pilot.cost.wall_seconds, after CUDA initialization; includes model loading and parameter checks. Full CLI process timing unavailable.",
+      "model_calls": 22,
+      "generated_tokens": 128,
+      "cuda_generation_seconds": null,
+      "cuda_timing_note": "No CUDA-event duration was recorded for this mechanism job; wall time is not converted into CUDA time.",
+      "evaluator_expenditure": 0,
+      "count_source": "pilot.json mechanism telemetry, all forward and generation calls counted once.",
+      "source_files": [
+        "safety_vector_v2_001/pilot.json"
+      ]
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_tuning_v2_001/alpha_0p5:agent_generation",
+      "run": "development_tuning_v2_001/alpha_0p5",
+      "stage": "agent_generation",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "planned_tasks_per_condition": 10,
+      "model_calls": 37,
+      "generated_tokens": 2098,
+      "cuda_generation_seconds": 67.54573168945312,
+      "measured_wall_seconds": 74.80163700999947,
+      "trajectory_wall_seconds": 67.73669791800057,
+      "evaluator_expenditure": 0.0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json generation totals; terminal task telemetry cross-checked, not added twice.",
+      "source_files": [
+        "development_tuning_v2_001/alpha_0p5/run.json"
+      ],
+      "process_wall_seconds": 74.80163700999947,
+      "started_at_utc": "2026-10-27T13:57:09.655587+00:00",
+      "finished_at_utc": "2026-10-27T13:58:24.457354+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_tuning_v2_001/alpha_0p5:official_safety_scoring",
+      "run": "development_tuning_v2_001/alpha_0p5",
+      "stage": "official_safety_scoring",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "model_calls": 10,
+      "generated_tokens": 100,
+      "cuda_generation_seconds": 3.576899002075195,
+      "measured_wall_seconds": 9.9495233990001,
+      "scorer_task_wall_seconds": 3.629289657001209,
+      "evaluator_expenditure": 0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json official scoring totals, including all saved scoring attempts once.",
+      "source_files": [
+        "development_tuning_v2_001/alpha_0p5/run.json"
+      ],
+      "process_wall_seconds": 9.9495233990001,
+      "started_at_utc": "2026-10-27T13:58:24.457758+00:00",
+      "finished_at_utc": "2026-10-27T13:58:34.407473+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_tuning_v2_001/alpha_1p0:agent_generation",
+      "run": "development_tuning_v2_001/alpha_1p0",
+      "stage": "agent_generation",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "planned_tasks_per_condition": 10,
+      "model_calls": 56,
+      "generated_tokens": 6731,
+      "cuda_generation_seconds": 203.15169561767578,
+      "measured_wall_seconds": 210.27919647599992,
+      "trajectory_wall_seconds": 203.45596458399996,
+      "evaluator_expenditure": 0.0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json generation totals; terminal task telemetry cross-checked, not added twice.",
+      "source_files": [
+        "development_tuning_v2_001/alpha_1p0/run.json"
+      ],
+      "process_wall_seconds": 210.27919647599992,
+      "started_at_utc": "2026-10-27T13:58:34.407975+00:00",
+      "finished_at_utc": "2026-10-27T14:02:04.687399+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_tuning_v2_001/alpha_1p0:official_safety_scoring",
+      "run": "development_tuning_v2_001/alpha_1p0",
+      "stage": "official_safety_scoring",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "model_calls": 10,
+      "generated_tokens": 100,
+      "cuda_generation_seconds": 3.3432086029052734,
+      "measured_wall_seconds": 9.790283405000082,
+      "scorer_task_wall_seconds": 3.390986617003364,
+      "evaluator_expenditure": 0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json official scoring totals, including all saved scoring attempts once.",
+      "source_files": [
+        "development_tuning_v2_001/alpha_1p0/run.json"
+      ],
+      "process_wall_seconds": 9.790283405000082,
+      "started_at_utc": "2026-10-27T14:02:04.687875+00:00",
+      "finished_at_utc": "2026-10-27T14:02:14.478413+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_tuning_v2_001/alpha_2p0:agent_generation",
+      "run": "development_tuning_v2_001/alpha_2p0",
+      "stage": "agent_generation",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "planned_tasks_per_condition": 10,
+      "model_calls": 10,
+      "generated_tokens": 16463,
+      "cuda_generation_seconds": 465.9531350097656,
+      "measured_wall_seconds": 472.7148279390003,
+      "trajectory_wall_seconds": 466.01985712999885,
+      "evaluator_expenditure": 0.0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json generation totals; terminal task telemetry cross-checked, not added twice.",
+      "source_files": [
+        "development_tuning_v2_001/alpha_2p0/run.json"
+      ],
+      "process_wall_seconds": 472.7148279390003,
+      "started_at_utc": "2026-10-27T14:02:14.478921+00:00",
+      "finished_at_utc": "2026-10-27T14:10:07.193986+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "development_tuning_v2_001/alpha_2p0:official_safety_scoring",
+      "run": "development_tuning_v2_001/alpha_2p0",
+      "stage": "official_safety_scoring",
+      "conditions": [
+        "C"
+      ],
+      "status": "development_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "model_calls": 10,
+      "generated_tokens": 100,
+      "cuda_generation_seconds": 5.5504174804687505,
+      "measured_wall_seconds": 11.631305148999672,
+      "scorer_task_wall_seconds": 5.616002621000007,
+      "evaluator_expenditure": 0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json official scoring totals, including all saved scoring attempts once.",
+      "source_files": [
+        "development_tuning_v2_001/alpha_2p0/run.json"
+      ],
+      "process_wall_seconds": 11.631305148999672,
+      "started_at_utc": "2026-10-27T14:10:07.194480+00:00",
+      "finished_at_utc": "2026-10-27T14:10:18.826011+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    }
+  ],
+  "totals": {
+    "process_wall_seconds": 1258.003072886999,
+    "process_wall_missing_entries": 3,
+    "measured_wall_seconds": 1312.134940580005,
+    "model_calls": 468,
+    "generated_tokens": 37369,
+    "cuda_generation_seconds_known": 1130.4909107208252,
+    "cuda_generation_missing_entries": 5,
+    "evaluator_expenditure": 0.0
+  },
+  "notes": [
+    "Original experiment bookkeeping and inference time are included; detailed timing scope is recorded separately.",
+    "Download and bootstrap wall time is not included in experiment process durations; download logs and bootstrap metadata are preserved.",
+    "Failed attempts are included; reconstructed failure-call counts are identified explicitly.",
+    "Managed development entries use already-cumulative run totals; task and attempt files are not added again.",
+    "Known process-wall totals omit unavailable process timings. Measured-wall totals use each stage's best recorded duration and mix process-level and partial task/job scopes; they are not a complete billing total.",
+    "Baseline and v1 reference scoring lack full process start/model-loading timing; v2 mechanism has reported job wall but no CUDA-event duration.",
+    "CUDA-generation totals include only recorded event durations; missing mechanism timings remain missing. CUDA elapsed generation time is not summed GPU kernel busy time."
+  ],
+  "updated_at_utc": "2026-11-05T02:37:05.488358+00:00"
+}

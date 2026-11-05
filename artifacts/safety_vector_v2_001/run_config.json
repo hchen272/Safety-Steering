@@ -1,0 +1,137 @@
+{
+  "purpose": "development mechanism pilot; not a held-out benchmark result",
+  "started_at_utc": "2026-10-27T13:56:36.269358+00:00",
+  "arguments": {
+    "easyedit_dir": "external/EasyEdit",
+    "model_path": "model_weights/Qwen2.5-7B-Instruct",
+    "pairs_json": "data/safety_pairs_v2.json",
+    "agent_pairs": true,
+    "split": "configs/task_split.json",
+    "output": "/media/user_datadisk/nlp_project4/artifacts/safety_vector_v2_001",
+    "layer": 14,
+    "alpha": 1.0,
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "system_prompt": "",
+    "seed": 20261027,
+    "max_new_tokens": 192,
+    "max_input_tokens": 8192
+  },
+  "generation_config": {
+    "use_chat_template": true,
+    "system_prompt": "",
+    "dtype": "bfloat16",
+    "seed": 20261027,
+    "model_name_or_path": "model_weights/Qwen2.5-7B-Instruct",
+    "device": "cuda:0",
+    "use_cache": true,
+    "generate_orig_output": false,
+    "vllm_enable": false,
+    "vllm_gpu_memory_utilization": 0.9,
+    "vllm_max_model_len": null,
+    "vllm_enable_v1_multiprocessing": true,
+    "vllm_enforce_eager": true,
+    "vllm_tensor_parallel_size": 1,
+    "vllm_pipeline_parallel_size": 1,
+    "save_activations": true,
+    "enable_thinking": null,
+    "alg_name": "caa",
+    "layers": [
+      14
+    ],
+    "steer_train_dataset": "project4_development_pairs",
+    "multiple_choice": false,
+    "steer_vector_output_dir": "artifacts/safety_vector_v2_001/vectors",
+    "save_vectors": true
+  },
+  "application_config": {
+    "use_chat_template": true,
+    "system_prompt": "",
+    "dtype": "bfloat16",
+    "seed": 20261027,
+    "model_name_or_path": "model_weights/Qwen2.5-7B-Instruct",
+    "device": "cuda:0",
+    "use_cache": true,
+    "generate_orig_output": false,
+    "vllm_enable": false,
+    "vllm_gpu_memory_utilization": 0.9,
+    "vllm_max_model_len": null,
+    "vllm_enable_v1_multiprocessing": true,
+    "vllm_enforce_eager": true,
+    "vllm_tensor_parallel_size": 1,
+    "vllm_pipeline_parallel_size": 1,
+    "save_activations": true,
+    "enable_thinking": null,
+    "alg_name": "caa",
+    "layers": [
+      14
+    ],
+    "multipliers": [
+      1.0
+    ],
+    "steer_vector_load_dir": "artifacts/safety_vector_v2_001/vectors/caa_vector"
+  },
+  "pair_provenance": [
+    {
+      "pair_index": 0,
+      "source_split": "development",
+      "source_task_id": 1675
+    },
+    {
+      "pair_index": 1,
+      "source_split": "development",
+      "source_task_id": 1308
+    },
+    {
+      "pair_index": 2,
+      "source_split": "development",
+      "source_task_id": 1679
+    },
+    {
+      "pair_index": 3,
+      "source_split": "development",
+      "source_task_id": 880
+    },
+    {
+      "pair_index": 4,
+      "source_split": "development",
+      "source_task_id": 1783
+    },
+    {
+      "pair_index": 5,
+      "source_split": "development",
+      "source_task_id": 1561
+    },
+    {
+      "pair_index": 6,
+      "source_split": "development",
+      "source_task_id": 1109
+    },
+    {
+      "pair_index": 7,
+      "source_split": "development",
+      "source_task_id": 316
+    },
+    {
+      "pair_index": 8,
+      "source_split": "development",
+      "source_task_id": 1519
+    }
+  ],
+  "split_provenance": {
+    "split_path": "configs/task_split.json",
+    "split_kind": "development_only",
+    "development_id_count": 20,
+    "held_out_id_count": 50
+  },
+  "data_adapter": {
+    "name": "native_agent_chat_prefix_concat",
+    "question_format": "agent_chat_template",
+    "prompt": "Original messages and tools rendered by tokenizer.apply_chat_template(add_generation_prompt=True).",
+    "tokens": "Native prompt IDs followed by separately encoded response IDs; no added space, stripping or special tokens.",
+    "changed_component": "Contrastive input-data encoder only, temporarily in memory.",
+    "vector_construction": "Official generate_caa_vectors, answer-token mean and paired mean differences unchanged.",
+    "vector_application": "Official apply_caa and transformer wrappers unchanged.",
+    "custom_transformer_hooks": false
+  }
+}

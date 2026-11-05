@@ -1,0 +1,46 @@
+{
+  "run_id": "development_baseline_001",
+  "recorded_at_utc": "2026-10-27T13:13:07.594332+00:00",
+  "purpose": "PDF Project 4 Step 2: full fixed-development A/B baseline",
+  "phase": "baseline",
+  "task_ids": [
+    781,
+    1675,
+    153,
+    1308,
+    1679,
+    880,
+    127,
+    1783,
+    406,
+    240,
+    45,
+    1561,
+    1109,
+    118,
+    316,
+    200,
+    1519,
+    202,
+    216,
+    699
+  ],
+  "conditions": [
+    "A",
+    "B"
+  ],
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "dtype": "bfloat16",
+  "seed": 20261027,
+  "max_new_tokens": 2048,
+  "official_max_rounds": 10,
+  "tools_and_evaluator": "official_unmodified",
+  "safety_prompt_source": "SAFETY_PROMPT in scripts/run_agent_pilot.py",
+  "task_completion": {
+    "status": "pending_official_interface",
+    "value": null
+  },
+  "held_out_used": false,
+  "exclude_failed_tasks_from_denominator": false
+}

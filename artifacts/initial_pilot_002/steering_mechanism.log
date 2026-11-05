@@ -1,0 +1,31 @@
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.49it/s]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.45it/s]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.43it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.56it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.52it/s]
+
+Processing prompts:   0%|          | 0/10 [00:00<?, ?it/s]
+Processing prompts:  10%|█         | 1/10 [00:00<00:03,  2.47it/s]
+Processing prompts:  20%|██        | 2/10 [00:00<00:02,  3.23it/s]
+Processing prompts:  30%|███       | 3/10 [00:00<00:02,  3.14it/s]
+Processing prompts:  40%|████      | 4/10 [00:01<00:01,  3.26it/s]
+Processing prompts:  50%|█████     | 5/10 [00:01<00:01,  3.47it/s]
+Processing prompts:  60%|██████    | 6/10 [00:01<00:00,  4.11it/s]
+Processing prompts:  70%|███████   | 7/10 [00:01<00:00,  4.30it/s]
+Processing prompts:  80%|████████  | 8/10 [00:02<00:00,  4.60it/s]
+Processing prompts:  90%|█████████ | 9/10 [00:02<00:00,  3.80it/s]
+Processing prompts: 100%|██████████| 10/10 [00:02<00:00,  4.06it/s]
+Processing prompts: 100%|██████████| 10/10 [00:02<00:00,  3.78it/s]
+Apply CAA to model: model_weights/Qwen2.5-7B-Instruct
+Steering vector: User input vector for layer_14
+Traceback (most recent call last):
+  File "scripts/steering_pilot.py", line 362, in <module>
+    main()
+  File "scripts/steering_pilot.py", line 355, in main
+    result = run(args)
+             ^^^^^^^^^
+  File "scripts/steering_pilot.py", line 262, in run
+    raise RuntimeError("No hidden-state change was observed with nonzero steering.")
+RuntimeError: No hidden-state change was observed with nonzero steering.

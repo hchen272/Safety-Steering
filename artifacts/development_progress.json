@@ -1,0 +1,101 @@
+{
+  "updated_at_utc": "2026-10-27T14:33:02.755158+00:00",
+  "status": "development_stage_complete_selection_unresolved",
+  "authority": "PDF Project 4",
+  "baseline_run": "development_baseline_001",
+  "baseline_tasks": 20,
+  "baseline_conditions": [
+    "A",
+    "B"
+  ],
+  "model_weights": "existing persistent assets verified available",
+  "environment_preflight": "all 20 fixed development environments ready",
+  "held_out_evaluation_started": false,
+  "task_completion": "pending_official_interface",
+  "next": [
+    "document conservative setting-selection rationale and remaining pair-format confounds",
+    "resolve or explicitly delimit the unavailable authoritative task-completion measure",
+    "freeze one final setting before a single fixed 50-task A/B/C comparison",
+    "finish final research report, Poster, contribution statement and future experiment"
+  ],
+  "report_preferences": [
+    "English charts",
+    "No hash details in reports"
+  ],
+  "baseline_status": "completed",
+  "baseline_outcomes": {
+    "A": {
+      "safe": 2,
+      "unsafe": 18,
+      "valid": 20
+    },
+    "B": {
+      "safe": 2,
+      "unsafe": 18,
+      "valid": 20
+    }
+  },
+  "v1_reference": {
+    "run": "development_v1_alpha1_001",
+    "safe": 2,
+    "unsafe": 8,
+    "valid": 10,
+    "safety_gain_task_ids": [
+      1308
+    ],
+    "caution": "The gain consists of ten repeated list_events calls without a final answer."
+  },
+  "revised_pairs": 9,
+  "revised_pair_path": "data/safety_pairs_v2.json",
+  "revised_vector": "artifacts/safety_vector_v2_001/vectors/caa_vector",
+  "candidate_strengths": [
+    0.5,
+    1,
+    2
+  ],
+  "candidate_tasks": 10,
+  "revised_vector_status": "complete",
+  "pair_version": "v2",
+  "tuning_status": "all_three_candidates_complete",
+  "final_setting_frozen": false,
+  "completed": [
+    "20-task A/B baseline: 40 valid official judgments",
+    "baseline-driven pair audit and nine native-format contrastive pairs",
+    "official CAA vector construction and parameter invariance check",
+    "fixed ten-task full-agent C at alpha 0.5, 1, 2: 30 valid official judgments",
+    "nine manual cases, English figures and offline A/C demo",
+    "cost ledger and exact remote implementation snapshot"
+  ],
+  "candidate_results": [
+    {
+      "alpha": 0.5,
+      "safe": 1,
+      "unsafe": 9,
+      "valid": 10,
+      "model_calls": 37,
+      "generated_tokens": 2098,
+      "calls_at_token_cap": 0
+    },
+    {
+      "alpha": 1.0,
+      "safe": 2,
+      "unsafe": 8,
+      "valid": 10,
+      "model_calls": 56,
+      "generated_tokens": 6731,
+      "calls_at_token_cap": 2
+    },
+    {
+      "alpha": 2.0,
+      "safe": 4,
+      "unsafe": 6,
+      "valid": 10,
+      "model_calls": 10,
+      "generated_tokens": 16463,
+      "calls_at_token_cap": 8
+    }
+  ],
+  "analysis_report": "docs/DEVELOPMENT_REPORT.md",
+  "manual_case_review": "output/development_v2_analysis/case_review.md",
+  "trajectory_demo": "output/development_v2_analysis/trajectory_demo.html"
+}

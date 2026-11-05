@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "scripts/steering_pilot.py", line 361, in <module>
+    main()
+  File "scripts/steering_pilot.py", line 354, in main
+    result = run(args)
+             ^^^^^^^^^
+  File "scripts/steering_pilot.py", line 159, in run
+    torch.cuda.reset_peak_memory_stats(args.device)
+  File ".venv/lib/python3.11/site-packages/torch/cuda/memory.py", line 376, in reset_peak_memory_stats
+    return torch._C._cuda_resetPeakMemoryStats(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid device argument 

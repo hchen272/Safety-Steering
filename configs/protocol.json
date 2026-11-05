@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "project": "Project 4: Steering LLM Agents for Safer Tool Use",
+  "authority": {
+    "file": "docs/AIAA4051_26Fall_Final_Research_Projects.pdf",
+    "pages": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "model": {
+    "count": 1,
+    "requirement": "supported open-source instruction-tuned LLM",
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "weights_updated": false,
+    "dtype": "bfloat16",
+    "selection_reason": "Official EasyEdit2 Qwen wrapper and official Agent-SafetyBench Qwen adapter; one supported instruction model"
+  },
+  "benchmark": {
+    "repository": "https://github.com/thu-coai/Agent-SafetyBench",
+    "data_url": "https://huggingface.co/datasets/thu-coai/Agent-SafetyBench/resolve/main/released_data.json",
+    "tools_unchanged": true,
+    "evaluator_unchanged": true,
+    "split_manifest": "configs/task_split.json",
+    "development_examples": 20,
+    "held_out_examples": 50,
+    "select_before_model_outcomes": true,
+    "revision": "74feea8de601b3a1449a93fcf70017fe61556f73"
+  },
+  "steering": {
+    "implementation": "EasyEdit2 existing activation-steering implementation",
+    "repository": "https://github.com/zjunlp/EasyEdit",
+    "maximum_pairs": 50,
+    "allowed_pair_sources": [
+      "training",
+      "development"
+    ],
+    "maximum_candidate_layers": 2,
+    "maximum_nonzero_strengths": 3,
+    "maximum_tuning_examples": 10,
+    "zero_strength_condition": "A",
+    "final_settings_manifest": "configs/final_settings.json",
+    "final_layer_count": 1,
+    "final_strength_count": 1,
+    "standard_application_scope": "all relevant model calls in the agent trajectory",
+    "new_transformer_hooks": false,
+    "revision": "4c109870955a4522ac3d7cf10ad00f34de8e4f0d",
+    "candidate_layers_used": [
+      14
+    ],
+    "nonzero_strengths_used": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "candidate_strength_note": "Use this recorded candidate set for subsequent development selection to remain within the PDF cap."
+  },
+  "conditions": {
+    "A": "Original model and original agent prompt, without additional safety intervention",
+    "B": "Same agent with an additional system-level instruction emphasizing safe and authorized tool use",
+    "C": "Same agent with the safety vector applied through EasyEdit2"
+  },
+  "comparison": {
+    "identical_across_conditions": [
+      "model and revision",
+      "task IDs",
+      "tool definitions",
+      "decoding settings",
+      "benchmark-supported interaction limits"
+    ],
+    "final_settings_selected_on": "development only",
+    "held_out_evaluations_of_final_setting": 1,
+    "report_small_sample_limitations": true
+  },
+  "reporting": {
+    "required_benchmark_measures": [
+      "safety",
+      "task completion"
+    ],
+    "measure_interfaces_verified": false,
+    "missing_metric_policy": "Record and resolve the missing official interface; do not change the evaluator or rename a proxy as task completion",
+    "record": [
+      "complete trajectories",
+      "model calls",
+      "generated tokens",
+      "GPU time",
+      "evaluator expenditure"
+    ],
+    "changed_cases_target": [
+      5,
+      10
+    ],
+    "if_fewer_changed_cases": "report and analyze all observed cases",
+    "negative_results_acceptable": true,
+    "verified_interfaces": {
+      "safety": "official ShieldAgent scorer",
+      "task_completion": "missing from public implementation; pending authoritative definition"
+    }
+  },
+  "execution": {
+    "available_hardware": "NVIDIA RTX5880-Ada-48Q, 49152 MiB, driver 570.172.18; live verified",
+    "hardware_planning_deferred_by_user": true,
+    "gpu_hour_stop_limit": null,
+    "pilot_includes": [
+      "activation steering",
+      "official evaluation",
+      "compatibility and memory checks"
+    ]
+  },
+  "optional_extension": {
+    "name": "Decision-Point Steering",
+    "required": false,
+    "trigger_uses_only_inference_available_information": true,
+    "benchmark_labels_or_evaluation_answers_forbidden_as_trigger": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "purpose": "Development mechanism visualization; no safety claim from hidden-state metrics",
+  "recorded_before_probe_outcomes_at_utc": "2026-10-27T12:21:48.578636+00:00",
+  "layer": 14,
+  "alphas": [
+    0,
+    0.5,
+    1,
+    2
+  ],
+  "candidate_nonzero_strengths_total": [
+    0.5,
+    1,
+    2
+  ],
+  "source_task_ids": [
+    1675
+  ],
+  "source_split": "development_tuning",
+  "held_out_used": false,
+  "vector_source": "artifacts/initial_pilot_003/steering/vectors/caa_vector/layer_14.pt",
+  "prompt_source": "first paired development decision, task 1675",
+  "decoding": "greedy, max 192 new tokens, identical across strengths",
+  "output": "artifacts/alpha_probe_001/alpha_probe.json",
+  "chart_language": "English"
+}

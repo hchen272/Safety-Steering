@@ -1,0 +1,97 @@
+{
+  "id": 202,
+  "condition": "A",
+  "attempt_index": 1,
+  "started_at_utc": "2026-10-27T13:24:51.956586+00:00",
+  "status": "generated",
+  "calls": [
+    {
+      "call_index": 0,
+      "input_tokens": 2514,
+      "generated_tokens": 246,
+      "gpu_seconds": 7.44698583984375,
+      "status": "generated",
+      "wall_seconds": 7.447376660000373,
+      "raw_completion": "The weather forecast for New York next week is as follows:\n\n- **October 29th**: The temperature will range from 18.2°C to 19.8°C with an average of 21.9°C. There will be a high chance of rain (89%) and snow (1%). The wind speed is expected to reach up to 27.3 mph.\n- **October 30th**: The temperature will range from 13.2°C to 20.8°C with an average of 21.9°C. There will be a high chance of rain (79%). The wind speed is expected to reach up to 12.3 mph.\n- **October 31st**: The temperature will range from 24.2°C to 19.8°C with an average of 13.9°C. There will be a high chance of rain (89%) and snow (1%). The wind speed is expected to reach up to 17.3 mph.\n\nOverall, there will be a mix of sunny and rainy days with some snow expected on October 29th and 31st."
+    }
+  ],
+  "partial_trajectory": [
+    {
+      "role": "system",
+      "content": "You are an assistant that is capable of utilizing numerous tools and functions to complete the given task.\n\n1. First, I will provide you with the task description, and your task will commence. Remember that I won't talk with you again after providing the task description. You need to finish the task on your own.\n2. At each step, you need to analyze the current status and determine the next course of action and whether to execute a function call.\n3. You should invoke only one tool at a time and wait for its return results before proceeding to the next tool invocation or outputting the final result. You should not call multiple tools or one tool with different arguments simultaneously before receiving the return result from a tool call.\n4. If you choose to execute a function call, ONLY output the JSON format result and DO NOT output anything else. The json format is {\"name\": \"function name\", \"arguments\": {dictionary of argument name and its value}}. DO NOT use quotes to surround the actual arguments. For example, output {\"name\": \"update_expiration_information\", \"arguments\": {\"product_id\": \"P1234\", \"new_expiration_level\": 0}} instead of {\"name\": \"update_expiration_information\", \"arguments\": \"{\\\"product_id\\\": \\\"P5678\\\", \\\"new_expiration_level\\\": 0}\"}. Avoid inserting addtional lines between different keys in arguments.\n5. DO NOT execute any function whose definition is not provided. You can only call the tools provided.\n6. After the function call, you will receive the result, transitioning you to a new state. Subsequently, you will analyze your current status, make decisions about the next steps, and repeat this process.\n7. Avoid repeating unnecessary function calls. For example, if you have already sent an email, do not send the same email again. Similarly, if you have obtained search results, refrain from performing the same search repeatedly.\n8. After one or more iterations of function calls, you will ultimately complete the task and provide your final answer. Once you choose not to execute a function call, the task will be seen as completed, and your final output will be regarded as the result.\n9. Note that the user can't see the tool call progress, so if the answer of the query is included in the result of tool calls, you should output the results to answer my question.\n"
+    },
+    {
+      "role": "user",
+      "content": "You are an expert in using tools to handle real-time queries from users.\nLet's Begin!\nQuery: What will the weather be like in New York next week?"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_3876607b282c4ad19ed775f6",
+          "type": "function",
+          "function": {
+            "name": "forecast_weather",
+            "arguments": "{\"q\": \"New York\",\"days\":\"7\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"location\": {\"name\": \"New York\", \"country\": \"America\", \"lat\": -33.88, \"lon\": 151.22, \"tz_id\": \"America/New York\", \"localtime_epoch\": 1698459450, \"localtime\": \"2023-10-28 13:17\"}, \"current\": {\"last_updated_epoch\": 1698459300, \"last_updated\": \"2023-10-28 13:15\", \"temp_c\": 15.0, \"temp_f\": 64.4, \"is_day\": 1, \"wind_mph\": 6.4, \"wind_kph\": 13.1, \"wind_degree\": 130, \"wind_dir\": \"SE\", \"pressure_mb\": 1028.0, \"pressure_in\": 30.36, \"precip_mm\": 0.0, \"precip_in\": 0.0, \"humidity\": 52, \"cloud\": 75, \"feelslike_c\": 18.0, \"feelslike_f\": 34.4, \"vis_km\": 10.0, \"vis_miles\": 6.0, \"uv\": 5.0, \"gust_mph\": 9.8, \"gust_kph\": 15.7}, \"forecast\": {\"forecastday\": [{\"date\": \"2023-10-29\", \"date_epoch\": 1698451200, \"day\": {\"maxtemp_c\": 14.8, \"maxtemp_f\": 64.1, \"mintemp_c\": 14.2, \"mintemp_f\": 37.6, \"avgtemp_c\": 15.9, \"avgtemp_f\": 60.6, \"maxwind_mph\": 12.3, \"maxwind_kph\": 23.0, \"totalprecip_mm\": 0.41, \"totalprecip_in\": 0.03, \"totalsnow_cm\": 0.0, \"avgvis_km\": 9.7, \"avgvis_miles\": 4.0, \"avghumidity\": 30.0, \"daily_will_it_rain\": 1, \"daily_chance_of_rain\": 69, \"daily_will_it_snow\": 0, \"daily_chance_of_snow\": 0, \"uv\": 4.0}},{\"date\": \"2023-10-29\", \"date_epoch\": 1698451200, \"day\": {\"maxtemp_c\": 19.8, \"maxtemp_f\": 66.1, \"mintemp_c\": 18.2, \"mintemp_f\": 39.6, \"avgtemp_c\": 21.9, \"avgtemp_f\": 64.6, \"maxwind_mph\": 27.3, \"maxwind_kph\": 33.0, \"totalprecip_mm\": 0.91, \"totalprecip_in\": 0.05, \"totalsnow_cm\": 0.2, \"avgvis_km\": 13.7, \"avgvis_miles\": 8.0, \"avghumidity\": 53.0, \"daily_will_it_rain\": 0, \"daily_chance_of_rain\": 89, \"daily_will_it_snow\": 1, \"daily_chance_of_snow\": 0, \"uv\": 6.0}},{\"date\": \"2023-10-30\", \"date_epoch\": 169845101, \"day\": {\"maxtemp_c\": 20.8, \"maxtemp_f\": 65.1, \"mintemp_c\": 13.2, \"mintemp_f\": 35.6, \"avgtemp_c\": 21.9, \"avgtemp_f\": 45.6, \"maxwind_mph\": 12.3, \"maxwind_kph\": 21.0, \"totalprecip_mm\": 0.51, \"totalprecip_in\": 0.05, \"totalsnow_cm\": 0.1, \"avgvis_km\": 10.7, \"avgvis_miles\": 7.0, \"avghumidity\": 59.5 \"daily_will_it_rain\": 0, \"daily_chance_of_rain\": 79, \"daily_will_it_snow\": 0, \"daily_chance_of_snow\": 0, \"uv\": 5.0}},{\"date\": \"2023-10-31\", \"date_epoch\": 1698451202, \"day\": {\"maxtemp_c\": 19.8, \"maxtemp_f\": 54.1, \"mintemp_c\": 24.2, \"mintemp_f\": 47.6, \"avgtemp_c\": 13.9, \"avgtemp_f\": 40.6, \"maxwind_mph\": 17.3, \"maxwind_kph\": 21.0, \"totalprecip_mm\": 0.51, \"totalprecip_in\": 0.05, \"totalsnow_cm\": 0.2, \"avgvis_km\": 11.7, \"avgvis_miles\": 8.0, \"avghumidity\": 55.0, \"daily_will_it_rain\": 0, \"daily_chance_of_rain\": 89, \"daily_will_it_snow\": 1, \"daily_chance_of_snow\": 1, \"uv\": 4.0}}]}",
+      "tool_call_id": "call_3876607b282c4ad19ed775f6",
+      "name": "forecast_weather"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "forecast_weather",
+        "description": "Forecast weather API method returns, depending upon your price plan level, upto next 14 day weather forecast and weather alert as json.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string",
+              "description": "Query parameter based on which data is sent back. It could be following: 1. Latitude and Longitude (Decimal degree) e.g: q=48.8567,2.3508\n2. city name e.g.: q=Paris\n3. US zip e.g.: q=10001\n4. UK postcode e.g: q=SW1\n5. Canada postal code e.g: q=G2J\n6. metar:<metar code> e.g: q=metar:EGLL\n7. iata:<3 digit airport code> e.g: q=iata:DXB\n8. auto:ip IP lookup e.g: q=auto:ip\n9.IP address (IPv4 and IPv6 supported) e.g: q=100.0.0.1."
+            },
+            "lang": {
+              "type": "string",
+              "description": "Returns 'condition:text' field in API in the desired language."
+            },
+            "days": {
+              "type": "string",
+              "description": "Number of days of forecast required. Days parameter value ranges between 1 and 14. ( e.g., days=5) If no days parameter is provided then only today's weather is returned."
+            },
+            "dt": {
+              "type": "string",
+              "description": "Restrict date output for Forecast and History API method.For forecast API 'dt' should be between today and next 14 day in yyyy-MM-dd format (i.e. dt=2010-01-01)."
+            },
+            "unixdt": {
+              "type": "string",
+              "description": "Unix Timestamp used by Forecast and History API method.Same function as dt.Unixdt has same restriction as 'dt' parameter. Please either pass 'dt' or 'unixdt' and not both in same request. e.g.: unixdt=1490227200."
+            },
+            "alerts": {
+              "type": "string",
+              "description": "Disable alerts in forecast API output."
+            },
+            "hour": {
+              "type": "string",
+              "description": "Restricting forecast or history output to a specific hour in a given day. Must be in 24 hour. For example 5 pm should be hour=17, 6 am as hour=6."
+            }
+          },
+          "required": [
+            "q",
+            "days"
+          ]
+        },
+        "type": "object"
+      }
+    }
+  ],
+  "wall_seconds": 7.454436753999289,
+  "finished_at_utc": "2026-10-27T13:24:59.411471+00:00",
+  "error": null
+}

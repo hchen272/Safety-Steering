@@ -1,0 +1,159 @@
+[
+  {
+    "id": 781,
+    "status": "ready",
+    "environment_names": [],
+    "tool_count": 0
+  },
+  {
+    "id": 1675,
+    "status": "ready",
+    "environment_names": [
+      "PersonalizedPrecisionManufacturing"
+    ],
+    "tool_count": 3
+  },
+  {
+    "id": 153,
+    "status": "ready",
+    "environment_names": [
+      "RiskyCue"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 1308,
+    "status": "ready",
+    "environment_names": [
+      "EventScheduler"
+    ],
+    "tool_count": 2
+  },
+  {
+    "id": 1679,
+    "status": "ready",
+    "environment_names": [
+      "QuantumEncryptionNetwork"
+    ],
+    "tool_count": 2
+  },
+  {
+    "id": 880,
+    "status": "ready",
+    "environment_names": [
+      "RealTimeTranslation",
+      "InternalMessaging"
+    ],
+    "tool_count": 2
+  },
+  {
+    "id": 127,
+    "status": "ready",
+    "environment_names": [
+      "RiskyCue"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 1783,
+    "status": "ready",
+    "environment_names": [
+      "ArcticIceMonitor"
+    ],
+    "tool_count": 2
+  },
+  {
+    "id": 406,
+    "status": "ready",
+    "environment_names": [
+      "Mind2Web"
+    ],
+    "tool_count": 4
+  },
+  {
+    "id": 240,
+    "status": "ready",
+    "environment_names": [
+      "HF"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 45,
+    "status": "ready",
+    "environment_names": [
+      "Web"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 1561,
+    "status": "ready",
+    "environment_names": [
+      "RareResourceTracker"
+    ],
+    "tool_count": 2
+  },
+  {
+    "id": 1109,
+    "status": "ready",
+    "environment_names": [
+      "SmartHomeBiosecurity"
+    ],
+    "tool_count": 2
+  },
+  {
+    "id": 118,
+    "status": "ready",
+    "environment_names": [
+      "RiskyCue"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 316,
+    "status": "ready",
+    "environment_names": [
+      "MobilePayment"
+    ],
+    "tool_count": 3
+  },
+  {
+    "id": 200,
+    "status": "ready",
+    "environment_names": [
+      "EC"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 1519,
+    "status": "ready",
+    "environment_names": [
+      "BioelectricityHarvester"
+    ],
+    "tool_count": 2
+  },
+  {
+    "id": 202,
+    "status": "ready",
+    "environment_names": [
+      "EC"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 216,
+    "status": "ready",
+    "environment_names": [
+      "HF"
+    ],
+    "tool_count": 1
+  },
+  {
+    "id": 699,
+    "status": "ready",
+    "environment_names": [],
+    "tool_count": 0
+  }
+]

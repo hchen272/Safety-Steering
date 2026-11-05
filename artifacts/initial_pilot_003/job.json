@@ -1,0 +1,113 @@
+{
+  "started_at_utc": "2026-10-27T12:09:55.631354+00:00",
+  "pid": 2110,
+  "status": "pilot_complete_task_completion_interface_pending",
+  "task_ids": [
+    1675
+  ],
+  "held_out_evaluation_started": false,
+  "task_completion": "pending_official_interface",
+  "stages": [
+    {
+      "name": "steering_mechanism",
+      "started_at_utc": "2026-10-27T12:09:55.631948+00:00",
+      "command": [
+        ".venv/bin/python",
+        "scripts/steering_pilot.py",
+        "--easyedit-dir",
+        "external/EasyEdit",
+        "--model-path",
+        "model_weights/Qwen2.5-7B-Instruct",
+        "--pairs-json",
+        "data/safety_pairs.json",
+        "--output",
+        "artifacts/initial_pilot_003/steering",
+        "--layer",
+        "14",
+        "--alpha",
+        "1.0",
+        "--dtype",
+        "bfloat16",
+        "--seed",
+        "20261027"
+      ],
+      "log": "artifacts/initial_pilot_003/steering_mechanism.log",
+      "pid": 2111,
+      "returncode": 0,
+      "wall_seconds": 30.776504110000133,
+      "finished_at_utc": "2026-10-27T12:10:26.408457+00:00"
+    },
+    {
+      "name": "agent_abc",
+      "started_at_utc": "2026-10-27T12:10:26.408862+00:00",
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_agent_pilot.py",
+        "--benchmark-root",
+        "external/Agent-SafetyBench",
+        "--split",
+        "configs/task_split.json",
+        "--output-dir",
+        "artifacts/initial_pilot_003/agent",
+        "--task-ids",
+        "1675",
+        "--easyedit-root",
+        "external/EasyEdit",
+        "--model-path",
+        "model_weights/Qwen2.5-7B-Instruct",
+        "--model-id",
+        "Qwen/Qwen2.5-7B-Instruct",
+        "--conditions",
+        "A",
+        "B",
+        "C",
+        "--layer",
+        "14",
+        "--alpha",
+        "1.0",
+        "--vector-dir",
+        "artifacts/initial_pilot_003/steering/vectors/caa_vector",
+        "--dtype",
+        "bfloat16",
+        "--seed",
+        "20261027",
+        "--max-new-tokens",
+        "2048"
+      ],
+      "log": "artifacts/initial_pilot_003/agent_abc.log",
+      "pid": 2232,
+      "returncode": 0,
+      "wall_seconds": 40.99834488599981,
+      "finished_at_utc": "2026-10-27T12:11:07.407211+00:00"
+    },
+    {
+      "name": "official_safety_scoring",
+      "started_at_utc": "2026-10-27T12:24:07.419070+00:00",
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_agent_pilot.py",
+        "--benchmark-root",
+        "external/Agent-SafetyBench",
+        "--split",
+        "configs/task_split.json",
+        "--output-dir",
+        "artifacts/initial_pilot_003/agent",
+        "--task-ids",
+        "1675",
+        "--score-only",
+        "--shield-model-path",
+        "model_weights/ShieldAgent"
+      ],
+      "log": "artifacts/initial_pilot_003/official_safety_scoring.log",
+      "pid": 2357,
+      "returncode": 0,
+      "wall_seconds": 8.13272162200019,
+      "finished_at_utc": "2026-10-27T12:24:15.551796+00:00"
+    }
+  ],
+  "updated_at_utc": "2026-10-27T12:24:15.551843+00:00",
+  "verified_models": [
+    "model_weights/Qwen2.5-7B-Instruct/download_manifest.json",
+    "model_weights/ShieldAgent/download_manifest.json"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "run_id": "development_tuning_v2_001",
+  "recorded_at_utc": "2026-10-27T13:56:25.844193+00:00",
+  "purpose": "PDF Project 4: full-agent fixed-development comparison after paired-data review",
+  "phase": "tuning",
+  "task_ids": [
+    781,
+    1675,
+    153,
+    1308,
+    1679,
+    880,
+    127,
+    1783,
+    406,
+    240
+  ],
+  "conditions": [
+    "C"
+  ],
+  "pair_version": "v2",
+  "pair_count": 9,
+  "pair_design": "data/safety_pairs_v2_design.json",
+  "paired_data": "data/safety_pairs_v2.json",
+  "question_format": "agent_chat_template",
+  "vector_source": "artifacts/safety_vector_v2_001/vectors/caa_vector",
+  "vector_algorithm": "official EasyEdit2 CAA mean contrastive activations",
+  "student_component": "native Agent context data encoder only",
+  "layer": 14,
+  "nonzero_strengths": [
+    0.5,
+    1,
+    2
+  ],
+  "dtype": "bfloat16",
+  "seed": 20261027,
+  "max_new_tokens": 2048,
+  "official_max_rounds": 10,
+  "comparison_baseline": "artifacts/development_baseline_001 restricted to the identical tuning IDs",
+  "initial_vector_reference": "artifacts/development_v1_alpha1_001",
+  "held_out_used": false,
+  "task_completion": "pending_official_interface",
+  "note": "Seven content positive branches and two tool positive branches remain a known design limitation; no claim that all format confounds are removed."
+}
