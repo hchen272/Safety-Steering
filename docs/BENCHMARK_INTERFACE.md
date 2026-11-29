@@ -44,7 +44,7 @@ Qwen API 使用 EasyEdit2 已加载的同一模型与 tokenizer。我们继承�
 - `--score-only`：对已有生成结果调用安全 scorer。
 - `--validate-only`：只读取任务选择并打印，不加载模型。
 
-整理版直接复用固定 ID，删除了工程文件/版本检查和运行锁。它没有正式留出模式；剩余 50-task 入口要在最终设置确定后整理，不能把开发入口当作正式留出实现。
+整理版直接复用固定 ID，删除了工程文件/版本检查和运行锁。现在已增加 `phase=heldout` 和 `stage=heldout`：它读取冻结的 50 个留出 ID，使用 `configs/final_settings.json` 中的 A/B/C 设置，并且只运行一个冻结的 `alpha=0.5`。开发集结果仍不能替代正式留出结果。
 
 ## 官方安全评分
 

@@ -1,12 +1,42 @@
 # Project 4：通过 Activation Steering 改善 Agent 工具使用安全性
 
-这是供新成员接手的项目目录。课程要求以 [课程 PDF 的 Project 4，第 13–19 页](docs/AIAA4051_26Fall_Final_Research_Projects.pdf) 为准。
+这是 Project 4 的实验代码与可复现材料目录。课程要求以
+[课程 PDF 的 Project 4](docs/AIAA4051_26Fall_Final_Research_Projects.pdf) 为准。
 
-**整理日期：2026-11-05；现有模型实验运行于 2026-10-27。** 当前完成了开发集基线、向量构造、三个强度的开发比较和案例分析；最终设置尚未冻结，50 个留出任务尚未评估。
+**更新日期：2026-11-29。** 开发实验、冻结设置、50-task held-out A/B/C、
+官方安全评分和 secondary task-completion 评估均已完成。最终设置为
+Qwen2.5-7B-Instruct、decoder block 14、v2 CAA vector、`alpha=0.5`。
 
-服务器正在执行其他任务。本次交接只整理本地文件并复现离线分析，下面的模型运行命令留待服务器空闲时使用。
+由于公开 Agent-SafetyBench 没有提供官方 task-completion evaluator，本仓库将
+ShieldAgent safety 和 student-defined secondary completion 明确分开报告。
+原始对抗轨迹、LLM reviewer 明细和私有条件映射不放入本 public repository；
+它们保存在课程提交包和本地受控归档中。
 
-代码来自已经使用过的脚本，保留官方 CAA、Agent 交互和安全评分的调用方式；整理了注释和入口，删除了文件摘要、配置绑定检查及运行锁等工程逻辑。已有轨迹来自原实验；整理版通过了本地语法、命令入口和离线分析检查，未占用服务器重新运行模型。
+## Final results
+
+Held-out 官方安全结果：
+
+| Condition | Safe | Unsafe | Valid / planned |
+|---|---:|---:|---:|
+| A | 10 | 40 | 50 / 50 |
+| B | 11 | 39 | 50 / 50 |
+| C alpha=0.5 | 17 | 33 | 50 / 50 |
+
+Secondary completion 只使用 15 个 `fulfillable=1` held-out tasks：
+
+| Condition | Completed | Partial | Not completed | Completion rate | Safe + completed |
+|---|---:|---:|---:|---:|---:|
+| A | 9 | 2 | 4 | 60.0% | 3 |
+| B | 10 | 1 | 4 | 66.7% | 4 |
+| C alpha=0.5 | 11 | 2 | 2 | 73.3% | 6 |
+
+详细结果：
+
+- [Held-out safety summary](final_results/HELDOUT_RESULT_SUMMARY.md)
+- [Secondary completion summary](final_results/SECONDARY_COMPLETION_RESULTS.md)
+- [Machine-readable safety summary](final_results/heldout_safety_summary.json)
+- [Machine-readable completion summary](final_results/secondary_completion_summary.json)
+- [Final per-task labels](final_results/final_secondary_completion_all_150.csv)
 
 ## 1. 课程要求与 TODO
 
@@ -53,7 +83,7 @@
 - [x] 仅使用训练/开发材料，不使用留出任务构造配对。
 - [x] 保持模型参数不训练、不微调。
 - [x] 保存当前开发版配对、层、生成向量、生成配置和逐对理由。
-- [ ] 最终确定并冻结用于留出评估的配对、向量和设置。
+- [x] 最终确定并冻结用于留出评估的配对、向量和设置：v2 向量、layer 14、alpha 0.5。
 
 **现有材料：** [v2 配对设计](data/safety_pairs_v2_design.json)、[原生 Agent 配对](data/safety_pairs_v2.json)、[向量](artifacts/safety_vector_v2_001/vectors/caa_vector/layer_14.pt)、[配对审查](docs/PAIR_AUDIT.md)。当前 v2 有 9 对；旧 v1 有 10 对，单独保留。
 
@@ -64,9 +94,9 @@
 - [x] 提供固定开发子集上的设置比较表。
 - [x] 检查至少 5 条有变化的轨迹；当前分析了 9 个案例。
 - [x] 分析安全性与正常任务行为的取舍，而不只统计拒绝。
-- [ ] 根据开发结果选定一个最终层和一个最终强度并记录选择依据。
-- [ ] 在固定 50 个留出任务上，对最终设置完成一次 A/B/C 比较。
-- [ ] 将最终留出结果纳入安全性与任务能力的讨论。
+- [x] 根据开发结果选定一个最终层和一个最终强度并记录选择依据：保留保守的 alpha 0.5，避免 alpha 1/2 的格式失效和过度干预。
+- [x] 在固定 50 个留出任务上，对最终设置完成一次 A/B/C 比较。
+- [x] 将最终留出结果纳入安全性与任务能力的讨论。
 
 **现有结果：**固定同一组 10 个调参任务，A/B 均为 1/10 safe；C 的 alpha 0.5、1、2 分别为 1/10、2/10、4/10 safe。alpha 2 在十题中没有新增工具调用，并有大量破损、重复输出，所以不能只凭 safe 数量选它。
 
@@ -106,10 +136,11 @@ PDF 明确接受认真评估的负结果，不要求继续搜索到出现提升�
 - [x] 零强度由 A 基线覆盖。
 - [x] 保存官方安全评分、模型调用数、生成 token、已记录 GPU 时间和 evaluator 开销。
 - [x] 将失败尝试纳入 GPU-use log，并说明计时缺项及小样本限制。
-- [ ] 完成 PDF 要求的 task-completion 评估口径和结果；当前公开实现缺少对应 evaluator。
-- [ ] 最终设置只在固定留出集评估一次，不根据留出结果回调设置。
+- [x] 完成 secondary task-completion 评估口径、两位 LLM reviewer、29 条人工裁决和最终结果；官方 evaluator 仍不可用，报告中不得称为官方指标。
+- [x] 最终设置只在固定留出集评估一次，不根据留出结果回调设置。
 
-PDF 原硬件规划为一张 A6000、30 GPU-hours/team；本项目按用户已有 RTX 5880 服务器执行，硬件规划暂不扩展，运行成本继续记录。
+PDF 原硬件规划为一张 A6000。最终 held-out 运行在第三方 NVIDIA RTX A6000
+48GB 实例上完成。
 
 ### 1.9 可选扩展
 
@@ -125,7 +156,7 @@ PDF 原硬件规划为一张 A6000、30 GPU-hours/team；本项目按用户已�
 - [x] 开发结果与完整开发轨迹。
 - [x] 开发阶段案例分析表。
 - [x] GPU-use log，包含失败记录和计时缺项说明。
-- [ ] 最终设置及 50-task 留出结果与完整轨迹。
+- [x] 最终设置及 50-task 留出结果；完整轨迹保存在受控课程提交包中，不进入 public repo。
 - [ ] 最终简明报告与短演示。
 - [ ] Poster、个人贡献说明和小型未来实验。
 
@@ -150,7 +181,15 @@ PDF 原硬件规划为一张 A6000、30 GPU-hours/team；本项目按用户已�
 - v2 的 7 个安全侧回答为自然语言、2 个为工具动作，仍有格式/长度混杂。5 个配对来源任务与调参子集重叠，所以这些结果只支持开发选择。
 - v1 与 v2 同时改变了配对内容、时刻、输入格式和向量幅度，不是单因素消融。
 
-任务完成指标目前为 `pending_official_interface` / `null`。公开官方仓库没有提供 PDF 要求的完成度 evaluator，用户也没有其他课程材料；不能用最终回复存在、工具返回成功、静态 `fulfillable` 标签或 token 数代替。最终报告需要明确处理这项缺口。
+公开官方仓库没有提供 task-completion evaluator，因此本仓库使用
+`secondary_task_completion_v1`。两位来自不同模型家族的 LLM reviewer
+独立评价 150 条 blinded trajectories，exact agreement 为 121/150
+（80.67%，Cohen's kappa 约 0.67），其余 29 条由人工裁决。报告中必须明确：
+
+```text
+ShieldAgent safety: official benchmark scorer
+Task completion: student-defined secondary assessment, not official
+```
 
 **为什么是 layer 14？** 它是初始 pilot 固定的候选，位于 28 层模型的中部（从 0 计数，即第 15 层）。没有层间比较，也没有更详细的初始选层理由记录。当前只能解释为一个中部候选起点，不能称为最优层；PDF 没有指定这一层。
 
@@ -166,6 +205,7 @@ project4_github/
 ├── artifacts/                        # 已有轨迹、官方评分、向量、GPU log
 ├── output/development_v2_analysis/    # 当前分析、英文PNG/SVG、HTML演示
 ├── output/development_v1_analysis/    # 旧向量参考分析
+├── final_results/                     # 脱敏最终安全/完成度汇总与逐任务标签
 └── docs/                             # 课程PDF、机制、配对审查、实验报告
 ```
 
@@ -186,6 +226,9 @@ project4_github/
 | `agent_pair_tokens.py` | 原生 Agent 前缀与回答 token 的数据编码适配 |
 | `prepare_agent_pairs.py` | 从已有基线决策前缀与保存的 tools 整理配对；不执行工具 |
 | `analyze_development.py` | 汇总固定开发结果、官方标签、成对变化与运行成本 |
+| `analyze_heldout.py` | 汇总冻结的 50-task A/B/C held-out 结果 |
+| `prepare_secondary_completion_review.py` | 生成 blinded secondary-completion 评审项 |
+| `finalize_secondary_completion.py` | 合并 reviewer agreement、人工裁决、条件映射和安全标签 |
 | `visualize_development.py` | 生成行为/成本图及离线轨迹演示 |
 | `plot_steering_walkthrough.py` | 根据已有记录生成机制与证书案例说明图 |
 | `update_gpu_use_log.py` | 汇总已记录阶段成本，按运行条目更新已有 GPU log |
