@@ -17,6 +17,8 @@ The main experimental and reporting pipeline is complete:
 - the final completion and joint safety-completion results were computed;
 - nine behavior-change cases were analyzed;
 - the LaTeX report, slide deck and 80x100 cm poster are complete;
+- the consolidated GPU-use log includes development, A6000 smoke, held-out
+  generation and all 150 official scoring calls;
 - the public code and safe public summaries were pushed to Git.
 
 The project is not fully submission-ready until the remaining items in Section 10
@@ -281,9 +283,7 @@ upstream repositories, raw adversarial trajectories and private mappings.
 3. Add one short demonstration containing an explicit A/C trajectory:
    task input, intermediate tool call, tool observation, next decision, final
    answer, safety label and completion label. Task 548 is the recommended case.
-4. Finalize and verify the consolidated GPU-use log, including held-out
-   generation and scoring time.
-5. Perform the course delivery checklist and upload the final submission package
+4. Perform the course delivery checklist and upload the final submission package
    to the course platform if required.
 
 ### Known external limitation

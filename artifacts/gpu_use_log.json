@@ -380,15 +380,136 @@
         0
       ],
       "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "heldout_final_alpha0p5:agent_generation",
+      "run": "heldout_final_alpha0p5",
+      "stage": "agent_generation",
+      "conditions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "status": "heldout_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "planned_tasks_per_condition": 50,
+      "model_calls": 428,
+      "generated_tokens": 22427,
+      "cuda_generation_seconds": 1106.858532562256,
+      "measured_wall_seconds": 1226.426292787,
+      "trajectory_wall_seconds": 1112.098142579003,
+      "evaluator_expenditure": 0.0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json generation totals; terminal task telemetry cross-checked, not added twice.",
+      "source_files": [
+        "heldout_final_alpha0p5/run.json"
+      ],
+      "process_wall_seconds": 1226.426292787,
+      "started_at_utc": "2026-11-29T03:46:15.718532+00:00",
+      "finished_at_utc": "2026-11-29T04:06:42.145212+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "heldout_final_alpha0p5:official_safety_scoring",
+      "run": "heldout_final_alpha0p5",
+      "stage": "official_safety_scoring",
+      "conditions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "status": "heldout_complete_task_completion_interface_pending",
+      "returncode": 0,
+      "model_calls": 150,
+      "generated_tokens": 1500,
+      "cuda_generation_seconds": 73.52011697387694,
+      "measured_wall_seconds": 162.77676487500003,
+      "scorer_task_wall_seconds": 75.31535415000099,
+      "evaluator_expenditure": 0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json official scoring totals, including all saved scoring attempts once.",
+      "source_files": [
+        "heldout_final_alpha0p5/run.json"
+      ],
+      "process_wall_seconds": 162.77676487500003,
+      "started_at_utc": "2026-11-29T04:06:42.146070+00:00",
+      "finished_at_utc": "2026-11-29T04:09:24.925852+00:00",
+      "attempt_returncodes": [
+        0
+      ],
+      "wall_source": "Controller stage process durations; all recorded attempts included."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "hpc_smoke:agent_generation",
+      "run": "hpc_smoke",
+      "stage": "agent_generation",
+      "conditions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "status": "pilot_complete_task_completion_interface_pending",
+      "returncode": null,
+      "planned_tasks_per_condition": 1,
+      "model_calls": 20,
+      "generated_tokens": 1828,
+      "cuda_generation_seconds": 91.48264453125,
+      "measured_wall_seconds": 160.534147,
+      "trajectory_wall_seconds": 91.77083816200047,
+      "evaluator_expenditure": 0.0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json generation totals; terminal task telemetry cross-checked, not added twice.",
+      "source_files": [
+        "hpc_smoke/run.json"
+      ],
+      "process_wall_seconds": 160.534147,
+      "started_at_utc": "2026-11-29T03:16:12.043111+00:00",
+      "finished_at_utc": "2026-11-29T03:18:52.577258+00:00",
+      "generation_manifest_elapsed_seconds": 160.534147,
+      "wall_source": "Persisted generation start/finish interval; no recorded resume event. Excludes CLI startup before the run manifest."
+    },
+    {
+      "managed_by": "update_gpu_use_log.py",
+      "entry_id": "hpc_smoke:official_safety_scoring",
+      "run": "hpc_smoke",
+      "stage": "official_safety_scoring",
+      "conditions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "status": "pilot_complete_task_completion_interface_pending",
+      "returncode": null,
+      "model_calls": 3,
+      "generated_tokens": 30,
+      "cuda_generation_seconds": 2.0533134765625,
+      "measured_wall_seconds": 2.0932169330008037,
+      "scorer_task_wall_seconds": 2.0932169330008037,
+      "evaluator_expenditure": 0,
+      "telemetry_incomplete_tasks": 0,
+      "count_source": "run.json official scoring totals, including all saved scoring attempts once.",
+      "source_files": [
+        "hpc_smoke/run.json"
+      ],
+      "process_wall_seconds": null,
+      "started_at_utc": null,
+      "finished_at_utc": "2026-11-29T03:18:59.395965+00:00",
+      "wall_source": "Only per-task scorer timing was recorded; full scoring-process start and model-loading duration are unavailable."
     }
   ],
   "totals": {
-    "process_wall_seconds": 1258.003072886999,
-    "process_wall_missing_entries": 3,
-    "measured_wall_seconds": 1312.134940580005,
-    "model_calls": 468,
-    "generated_tokens": 37369,
-    "cuda_generation_seconds_known": 1130.4909107208252,
+    "process_wall_seconds": 2807.740277548999,
+    "process_wall_missing_entries": 4,
+    "measured_wall_seconds": 2863.965362175006,
+    "model_calls": 1069,
+    "generated_tokens": 63154,
+    "cuda_generation_seconds_known": 2404.4055182647708,
     "cuda_generation_missing_entries": 5,
     "evaluator_expenditure": 0.0
   },
@@ -399,7 +520,8 @@
     "Managed development entries use already-cumulative run totals; task and attempt files are not added again.",
     "Known process-wall totals omit unavailable process timings. Measured-wall totals use each stage's best recorded duration and mix process-level and partial task/job scopes; they are not a complete billing total.",
     "Baseline and v1 reference scoring lack full process start/model-loading timing; v2 mechanism has reported job wall but no CUDA-event duration.",
-    "CUDA-generation totals include only recorded event durations; missing mechanism timings remain missing. CUDA elapsed generation time is not summed GPU kernel busy time."
+    "CUDA-generation totals include only recorded event durations; missing mechanism timings remain missing. CUDA elapsed generation time is not summed GPU kernel busy time.",
+    "The A6000 smoke test and frozen 50-task held-out run are included when their artifacts are present; raw adversarial trajectories remain outside the public repository."
   ],
-  "updated_at_utc": "2026-11-05T02:37:05.488358+00:00"
+  "updated_at_utc": "2026-11-29T07:17:38.391538+00:00"
 }

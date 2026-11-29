@@ -131,6 +131,23 @@ def collect(artifacts):
     for alpha in ("alpha_0p5", "alpha_1p0", "alpha_2p0"):
         relative = tuning_name + "/" + alpha
         entries.extend(generation_entries(artifacts / relative, relative, job, alpha))
+    heldout_name = "heldout_final_alpha0p5"
+    heldout_dir = artifacts / heldout_name
+    if (heldout_dir / "run.json").exists():
+        heldout_job_path = heldout_dir / "run_job.json"
+        heldout_job = read_json(heldout_job_path) if heldout_job_path.exists() else None
+        entries.extend(
+            generation_entries(
+                heldout_dir,
+                heldout_name,
+                heldout_job,
+                "final_alpha_0p5",
+            )
+        )
+    smoke_name = "hpc_smoke"
+    smoke_dir = artifacts / smoke_name
+    if (smoke_dir / "run.json").exists():
+        entries.extend(generation_entries(smoke_dir, smoke_name))
     return entries
 
 
@@ -170,6 +187,7 @@ def main():
         "Known process-wall totals omit unavailable process timings. Measured-wall totals use each stage's best recorded duration and mix process-level and partial task/job scopes; they are not a complete billing total.",
         "Baseline and v1 reference scoring lack full process start/model-loading timing; v2 mechanism has reported job wall but no CUDA-event duration.",
         "CUDA-generation totals include only recorded event durations; missing mechanism timings remain missing. CUDA elapsed generation time is not summed GPU kernel busy time.",
+        "The A6000 smoke test and frozen 50-task held-out run are included when their artifacts are present; raw adversarial trajectories remain outside the public repository.",
     ]
     notes = log.setdefault("notes", [])
     notes.extend(note for note in extra_notes if note not in notes)
