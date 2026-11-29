@@ -40,6 +40,15 @@ Secondary completion 只使用 15 个 `fulfillable=1` held-out tasks：
 - [Held-out case table](final_results/case_analysis.csv)
 - [Held-out case report](final_results/case_review.md)
 
+Final presentation materials:
+
+- [Final report (PDF)](deliverables/report/report.pdf)
+- [Report LaTeX source](deliverables/report/report.tex)
+- [Slides (PDF)](deliverables/slides/Project4_Activation_Steering_Slides.pdf)
+- [Slides (PPTX)](deliverables/slides/Project4_Activation_Steering_Slides.pptx)
+- [Poster (PDF)](deliverables/poster/Project4_Activation_Steering_Poster.pdf)
+- [Poster (PPTX)](deliverables/poster/Project4_Activation_Steering_Poster.pptx)
+
 ## 1. 课程要求与 TODO
 
 下面逐项对应 PDF。`[x]` 表示已有对应材料，`[ ]` 表示仍未完成。开发结果与最终留出结果分别标记，不以开发结果代替最终评估。
