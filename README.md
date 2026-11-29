@@ -48,6 +48,7 @@ Final presentation materials:
 - [Slides (PPTX)](deliverables/slides/Project4_Activation_Steering_Slides.pptx)
 - [Poster (PDF)](deliverables/poster/Project4_Activation_Steering_Poster.pdf)
 - [Poster (PPTX)](deliverables/poster/Project4_Activation_Steering_Poster.pptx)
+- [Final handoff document](docs/FINAL_HANDOFF.md)
 
 ## 1. 课程要求与 TODO
 
