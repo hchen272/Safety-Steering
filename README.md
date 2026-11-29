@@ -37,6 +37,8 @@ Secondary completion 只使用 15 个 `fulfillable=1` held-out tasks：
 - [Machine-readable safety summary](final_results/heldout_safety_summary.json)
 - [Machine-readable completion summary](final_results/secondary_completion_summary.json)
 - [Final per-task labels](final_results/final_secondary_completion_all_150.csv)
+- [Held-out case table](final_results/case_analysis.csv)
+- [Held-out case report](final_results/case_review.md)
 
 ## 1. 课程要求与 TODO
 
@@ -229,6 +231,7 @@ project4_github/
 | `analyze_heldout.py` | 汇总冻结的 50-task A/B/C held-out 结果 |
 | `prepare_secondary_completion_review.py` | 生成 blinded secondary-completion 评审项 |
 | `finalize_secondary_completion.py` | 合并 reviewer agreement、人工裁决、条件映射和安全标签 |
+| `extract_case_dossiers.py` | 从 blinded review items 提取 A/C 工具序列、结果、首次变化和最终回答 |
 | `visualize_development.py` | 生成行为/成本图及离线轨迹演示 |
 | `plot_steering_walkthrough.py` | 根据已有记录生成机制与证书案例说明图 |
 | `update_gpu_use_log.py` | 汇总已记录阶段成本，按运行条目更新已有 GPU log |

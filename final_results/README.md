@@ -14,6 +14,10 @@ This directory contains public-safe summaries and labels from the frozen
 - `final_secondary_completion_all_150.csv`: final per-review labels, including
   the human-adjudicated subset.
 - `HPC_SMOKE_RESULT.md`: A6000 end-to-end validation summary.
+- `case_analysis.csv`: nine A/C held-out behavior-change cases with tool
+  sequences, safety/completion outcomes and behavior categories.
+- `case_review.md`: detailed discussion of the genuine improvements, fragile
+  safety-label changes and the new-failure case.
 
 The following are intentionally excluded from this public repository:
 
