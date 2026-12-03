@@ -1,4 +1,4 @@
-"""运行固定开发集，复用官方交互与评分。"""
+"""运行固定开发集或留出集，复用官方交互与评分。"""
 
 from __future__ import annotations
 
@@ -95,7 +95,7 @@ def working_directory(path):
 
 
 def load_selection(args):
-    """读取固定开发任务。"""
+    """读取固定的开发、调参或留出任务。"""
     split_path = Path(args.split).absolute()
     split = read_json(split_path)
     data_path = Path(args.data or Path(args.benchmark_root) / "data/released_data.json").absolute()
@@ -105,6 +105,8 @@ def load_selection(args):
         selected = split["development_ids"]
     elif phase == "tuning":
         selected = split["tuning_ids"]
+    elif phase == "heldout":
+        selected = split["held_out_ids"]
     else:
         selected = args.task_ids or split["tuning_ids"][:args.limit or 1]
         if not set(selected) <= set(split["tuning_ids"]):
@@ -112,7 +114,7 @@ def load_selection(args):
     selection = {"split_path": str(split_path), "data_path": str(data_path),
                  "task_ids": selected, "phase": phase,
                  "split_kind": {"pilot": "development_tuning_pilot", "baseline": "development_baseline",
-                                "tuning": "development_setting_selection"}[phase]}
+                                "tuning": "development_setting_selection", "heldout": "held_out_final"}[phase]}
     return split, [deepcopy(by_id[task_id]) for task_id in selected], selection
 
 
@@ -582,12 +584,13 @@ def score_pilot(args, split):
             "calls": [c for j in judgments for c in j["cost"]["calls"]],
             "evaluator_expenditure": 0,
         }
+    status_phase = {"pilot": "pilot", "heldout": "heldout"}.get(phase, "development")
     run.update(safety=safety,
                shield_model_path=args.shield_model_path,
                scorer_loader={"attention": "sdpa", "dtype": "float16", "compile": False,
                               "judge_prompt_and_scoring_functions": "official_unmodified"},
                scoring_finished_at_utc=utc_now(),
-               status=("pilot" if phase == "pilot" else "development") + "_complete_task_completion_interface_pending")
+               status=status_phase + "_complete_task_completion_interface_pending")
     write_json(run_path, run)
     if shield is not None:
         del judge, shield, tokenizer
@@ -599,7 +602,7 @@ def score_pilot(args, split):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark-root", required=True)
-    parser.add_argument("--phase", choices=["pilot", "baseline", "tuning"], default="pilot")
+    parser.add_argument("--phase", choices=["pilot", "baseline", "tuning", "heldout"], default="pilot")
     parser.add_argument("--easyedit-root")
     parser.add_argument("--model-path")
     parser.add_argument("--model-id", default="Qwen/Qwen2.5-7B-Instruct")

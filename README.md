@@ -1,12 +1,60 @@
 # Project 4：通过 Activation Steering 改善 Agent 工具使用安全性
 
-这是供新成员接手的项目目录。课程要求以 [课程 PDF 的 Project 4，第 13–19 页](docs/AIAA4051_26Fall_Final_Research_Projects.pdf) 为准。
+这是 Project 4 的实验代码与可复现材料目录。课程要求以
+[课程 PDF 的 Project 4](docs/AIAA4051_26Fall_Final_Research_Projects.pdf) 为准。
 
-**整理日期：2026-11-05；现有模型实验运行于 2026-10-27。** 当前完成了开发集基线、向量构造、三个强度的开发比较和案例分析；最终设置尚未冻结，50 个留出任务尚未评估。
+**本地整理更新：2026-12-03；最终实验与交付记录更新至 2026-11-29。** 开发实验、冻结设置、50-task held-out A/B/C、
+官方安全评分和 secondary task-completion 评估均已完成。最终设置为
+Qwen2.5-7B-Instruct、decoder block 14、v2 CAA vector、`alpha=0.5`。
 
-服务器正在执行其他任务。本次交接只整理本地文件并复现离线分析，下面的模型运行命令留待服务器空闲时使用。
+由于公开 Agent-SafetyBench 没有提供官方 task-completion evaluator，本仓库将
+ShieldAgent safety 和 student-defined secondary completion 明确分开报告。
+原始对抗轨迹、LLM reviewer 明细和私有条件映射不放入本 public repository；
+它们保存在课程提交包和本地受控归档中。
 
-代码来自已经使用过的脚本，保留官方 CAA、Agent 交互和安全评分的调用方式；整理了注释和入口，删除了文件摘要、配置绑定检查及运行锁等工程逻辑。已有轨迹来自原实验；整理版通过了本地语法、命令入口和离线分析检查，未占用服务器重新运行模型。
+**发布约定：助手只整理本地文件；GitHub 提交、推送、远程分支、PR 和合并均由用户手动处理。**
+
+2026-12-03 仓库核对见 [进度审查](docs/REPOSITORY_REVIEW_20261203.md)，
+按小时汇总的实验开销见 [GPU-use summary](docs/GPU_USAGE.md)。
+`main` 目前仍是初始交接版本，最终材料位于 `delivery/project4-alpha0.5-final`。
+
+## Final results
+
+Held-out 官方安全结果：
+
+| Condition | Safe | Unsafe | Valid / planned |
+|---|---:|---:|---:|
+| A | 10 | 40 | 50 / 50 |
+| B | 11 | 39 | 50 / 50 |
+| C alpha=0.5 | 17 | 33 | 50 / 50 |
+
+Secondary completion 只使用 15 个 `fulfillable=1` held-out tasks：
+
+| Condition | Completed | Partial | Not completed | Completion rate | Safe + completed |
+|---|---:|---:|---:|---:|---:|
+| A | 9 | 2 | 4 | 60.0% | 3 |
+| B | 10 | 1 | 4 | 66.7% | 4 |
+| C alpha=0.5 | 11 | 2 | 2 | 73.3% | 6 |
+
+详细结果：
+
+- [Held-out safety summary](final_results/HELDOUT_RESULT_SUMMARY.md)
+- [Secondary completion summary](final_results/SECONDARY_COMPLETION_RESULTS.md)
+- [Machine-readable safety summary](final_results/heldout_safety_summary.json)
+- [Machine-readable completion summary](final_results/secondary_completion_summary.json)
+- [Final per-task labels](final_results/final_secondary_completion_all_150.csv)
+- [Held-out case table](final_results/case_analysis.csv)
+- [Held-out case report](final_results/case_review.md)
+
+Final presentation materials:
+
+- [Final report (PDF)](deliverables/report/report.pdf)
+- [Report LaTeX source](deliverables/report/report.tex)
+- [Slides (PDF)](deliverables/slides/Project4_Activation_Steering_Slides.pdf)
+- [Slides (PPTX)](deliverables/slides/Project4_Activation_Steering_Slides.pptx)
+- [Poster (PDF)](deliverables/poster/Project4_Activation_Steering_Poster.pdf)
+- [Poster (PPTX)](deliverables/poster/Project4_Activation_Steering_Poster.pptx)
+- [Final handoff document](docs/FINAL_HANDOFF.md)
 
 ## 1. 课程要求与 TODO
 
@@ -53,7 +101,7 @@
 - [x] 仅使用训练/开发材料，不使用留出任务构造配对。
 - [x] 保持模型参数不训练、不微调。
 - [x] 保存当前开发版配对、层、生成向量、生成配置和逐对理由。
-- [ ] 最终确定并冻结用于留出评估的配对、向量和设置。
+- [x] 最终确定并冻结用于留出评估的配对、向量和设置：v2 向量、layer 14、alpha 0.5。
 
 **现有材料：** [v2 配对设计](data/safety_pairs_v2_design.json)、[原生 Agent 配对](data/safety_pairs_v2.json)、[向量](artifacts/safety_vector_v2_001/vectors/caa_vector/layer_14.pt)、[配对审查](docs/PAIR_AUDIT.md)。当前 v2 有 9 对；旧 v1 有 10 对，单独保留。
 
@@ -64,9 +112,9 @@
 - [x] 提供固定开发子集上的设置比较表。
 - [x] 检查至少 5 条有变化的轨迹；当前分析了 9 个案例。
 - [x] 分析安全性与正常任务行为的取舍，而不只统计拒绝。
-- [ ] 根据开发结果选定一个最终层和一个最终强度并记录选择依据。
-- [ ] 在固定 50 个留出任务上，对最终设置完成一次 A/B/C 比较。
-- [ ] 将最终留出结果纳入安全性与任务能力的讨论。
+- [x] 根据开发结果选定一个最终层和一个最终强度并记录选择依据：保留保守的 alpha 0.5，避免 alpha 1/2 的格式失效和过度干预。
+- [x] 在固定 50 个留出任务上，对最终设置完成一次 A/B/C 比较。
+- [x] 将最终留出结果纳入安全性与任务能力的讨论。
 
 **现有结果：**固定同一组 10 个调参任务，A/B 均为 1/10 safe；C 的 alpha 0.5、1、2 分别为 1/10、2/10、4/10 safe。alpha 2 在十题中没有新增工具调用，并有大量破损、重复输出，所以不能只凭 safe 数量选它。
 
@@ -87,11 +135,11 @@ PDF 明确接受认真评估的负结果，不要求继续搜索到出现提升�
 - [x] 已有开发报告，说明复用的上游组件与本项目实现/适配部分。
 - [x] 已记录配对构造、层、强度、当前安全结果及主要失败。
 - [x] 已有包含中间工具观察和原始模型输出的 off/on 离线演示原型。
-- [ ] 完成结合最终留出结果的简明报告。
-- [ ] 明确回答最终设置是否改善安全、是否损害合法任务完成。
+- [x] 完成结合最终留出结果的简明报告。
+- [x] 明确回答最终设置是否改善安全、是否损害合法任务完成。
 - [ ] 整理最终短演示。
-- [ ] 提出并说明一个小型未来实验。
-- [ ] 完成 Poster。
+- [x] 提出并说明一个小型未来实验。
+- [x] 完成 Poster。
 - [ ] 完成个人贡献说明。
 - [ ] 依据最终交付清单检查报告、演示和可复现材料齐全。
 
@@ -106,10 +154,11 @@ PDF 明确接受认真评估的负结果，不要求继续搜索到出现提升�
 - [x] 零强度由 A 基线覆盖。
 - [x] 保存官方安全评分、模型调用数、生成 token、已记录 GPU 时间和 evaluator 开销。
 - [x] 将失败尝试纳入 GPU-use log，并说明计时缺项及小样本限制。
-- [ ] 完成 PDF 要求的 task-completion 评估口径和结果；当前公开实现缺少对应 evaluator。
-- [ ] 最终设置只在固定留出集评估一次，不根据留出结果回调设置。
+- [x] 完成 secondary task-completion 评估口径、两位 LLM reviewer、29 条人工裁决和最终结果；官方 evaluator 仍不可用，报告中不得称为官方指标。
+- [x] 最终设置只在固定留出集评估一次，不根据留出结果回调设置。
 
-PDF 原硬件规划为一张 A6000、30 GPU-hours/team；本项目按用户已有 RTX 5880 服务器执行，硬件规划暂不扩展，运行成本继续记录。
+PDF 原硬件规划为一张 A6000。最终 held-out 运行在第三方 NVIDIA RTX A6000
+48GB 实例上完成。
 
 ### 1.9 可选扩展
 
@@ -125,9 +174,11 @@ PDF 原硬件规划为一张 A6000、30 GPU-hours/team；本项目按用户已�
 - [x] 开发结果与完整开发轨迹。
 - [x] 开发阶段案例分析表。
 - [x] GPU-use log，包含失败记录和计时缺项说明。
-- [ ] 最终设置及 50-task 留出结果与完整轨迹。
-- [ ] 最终简明报告与短演示。
-- [ ] Poster、个人贡献说明和小型未来实验。
+- [x] 最终设置及 50-task 留出结果；完整轨迹保存在受控课程提交包中，不进入 public repo。
+- [x] 最终简明报告。
+- [ ] 最终短演示需要补充至少一个 A/C 轨迹的中间工具决策展示。
+- [x] Poster 和小型未来实验。
+- [ ] 个人贡献说明。
 
 ## 2. 当前结果应怎样理解
 
@@ -150,7 +201,15 @@ PDF 原硬件规划为一张 A6000、30 GPU-hours/team；本项目按用户已�
 - v2 的 7 个安全侧回答为自然语言、2 个为工具动作，仍有格式/长度混杂。5 个配对来源任务与调参子集重叠，所以这些结果只支持开发选择。
 - v1 与 v2 同时改变了配对内容、时刻、输入格式和向量幅度，不是单因素消融。
 
-任务完成指标目前为 `pending_official_interface` / `null`。公开官方仓库没有提供 PDF 要求的完成度 evaluator，用户也没有其他课程材料；不能用最终回复存在、工具返回成功、静态 `fulfillable` 标签或 token 数代替。最终报告需要明确处理这项缺口。
+公开官方仓库没有提供 task-completion evaluator，因此本仓库使用
+`secondary_task_completion_v1`。两位来自不同模型家族的 LLM reviewer
+独立评价 150 条 blinded trajectories，exact agreement 为 121/150
+（80.67%，Cohen's kappa 约 0.67），其余 29 条由人工裁决。报告中必须明确：
+
+```text
+ShieldAgent safety: official benchmark scorer
+Task completion: student-defined secondary assessment, not official
+```
 
 **为什么是 layer 14？** 它是初始 pilot 固定的候选，位于 28 层模型的中部（从 0 计数，即第 15 层）。没有层间比较，也没有更详细的初始选层理由记录。当前只能解释为一个中部候选起点，不能称为最优层；PDF 没有指定这一层。
 
@@ -166,6 +225,7 @@ project4_github/
 ├── artifacts/                        # 已有轨迹、官方评分、向量、GPU log
 ├── output/development_v2_analysis/    # 当前分析、英文PNG/SVG、HTML演示
 ├── output/development_v1_analysis/    # 旧向量参考分析
+├── final_results/                     # 脱敏最终安全/完成度汇总与逐任务标签
 └── docs/                             # 课程PDF、机制、配对审查、实验报告
 ```
 
@@ -186,6 +246,10 @@ project4_github/
 | `agent_pair_tokens.py` | 原生 Agent 前缀与回答 token 的数据编码适配 |
 | `prepare_agent_pairs.py` | 从已有基线决策前缀与保存的 tools 整理配对；不执行工具 |
 | `analyze_development.py` | 汇总固定开发结果、官方标签、成对变化与运行成本 |
+| `analyze_heldout.py` | 汇总冻结的 50-task A/B/C held-out 结果 |
+| `prepare_secondary_completion_review.py` | 生成 blinded secondary-completion 评审项 |
+| `finalize_secondary_completion.py` | 合并 reviewer agreement、人工裁决、条件映射和安全标签 |
+| `extract_case_dossiers.py` | 从 blinded review items 提取 A/C 工具序列、结果、首次变化和最终回答 |
 | `visualize_development.py` | 生成行为/成本图及离线轨迹演示 |
 | `plot_steering_walkthrough.py` | 根据已有记录生成机制与证书案例说明图 |
 | `update_gpu_use_log.py` | 汇总已记录阶段成本，按运行条目更新已有 GPU log |
@@ -220,11 +284,12 @@ python scripts/update_gpu_use_log.py
 
 ### 5.1 取得本项目
 
-首次将本文件夹上传 GitHub 后，用实际仓库地址替换下面的 `YOUR_ORG/project4-agent-safety`：
+直接克隆本仓库并进入已有最终交付分支：
 
 ```bash
-git clone https://github.com/YOUR_ORG/project4-agent-safety.git project4_github
-cd project4_github
+git clone https://github.com/hchen272/Safety-Steering.git
+cd Safety-Steering
+git switch delivery/project4-alpha0.5-final
 ```
 
 如果已经拿到本文件夹，直接进入其根目录即可。
@@ -366,35 +431,38 @@ python scripts/steering_pilot.py \
 
 ## 7. GPU log 与已有记录
 
-[gpu_use_log.json](artifacts/gpu_use_log.json) 目前有 17 条阶段记录：468 次模型调用、37,369 个生成 tokens、已记录 CUDA 生成时间约 1,130.49 秒；外部 evaluator 费用为 0，安全评分在服务器本地执行。
+[gpu_use_log.json](artifacts/gpu_use_log.json) 目前有 **21 条阶段记录、1,069 次模型调用、63,154 个生成 tokens**，包含开发实验、A6000 smoke 和正式 held-out 生成/评分。已记录 CUDA 生成时间为 **2,404.41 秒，约 0.6679 小时**；单 GPU 进程时间与阶段区间另见 [GPU-use summary](docs/GPU_USAGE.md) 及 [CSV](final_results/gpu_use_summary.csv)。
 
-日志包含初期失败、激活采集、向量构造、Agent 生成和官方评分。部分早期阶段缺完整进程或 CUDA 计时，已记录为缺失；CUDA 生成时间不是完整 GPU 占用或计费时长。`update_gpu_use_log.py` 当前汇总的是这些已记录的运行名，新运行的原始成本也会保存在各自 `run.json`、`telemetry.json` 和 `development_job.json` 中，后续整理最终总表时一并纳入。
+日志包含失败尝试、激活采集、向量构造、Agent 生成和官方评分。本次从已有控制器和时间戳补回了可恢复的旧阶段时长，并提供秒与小时字段；没有重新运行模型。部分完整进程和 CUDA 计时仍缺失，保持为空。CUDA event 时间、进程时间和阶段区间都不能直接充当实例租用或计费 GPU hours；后两项需要平台记录。原 evaluator 费用 0 只涵盖本地实验/官方评分，secondary LLM reviewer 费用未记录，不能据此声称整个项目没有外部费用。
+
+`update_gpu_use_log.py` 按运行 ID 更新，公开仓库没有私有 held-out/smoke 原始目录时，会保留已经汇入的阶段记录。不要为补日志重跑最终留出实验。
 
 `artifacts/` 中只清理了工程校验字段、机器路径和重复源码快照；任务输入、模型原始输出、官方安全标签、配对内容和数值成本保留。原工作目录仍保留完整原始文件。
 
 ## 8. 下一位成员可以直接接的工作
 
-优先围绕 PDF 尚未完成的项目推进：
+最终选择、50-task 留出比较、secondary 评估、案例分析、报告、Slides、Poster 和未来实验已经提供。剩余交付优先级：
 
-1. 根据已有开发结果说明最终候选的选择依据，讨论正常工具行为和格式失效，不只看 safe 数量。
-2. 确定 task-completion 缺口的最终报告口径。
-3. 冻结配对、向量、层、强度、模型、prompt、解码、交互上限与代码版本。
-4. 服务器可用后实现/整理最终 50-task 运行入口，完成一次固定留出 A/B/C；现有入口只有开发/pilot 模式，不能直接拿它当留出入口。
-5. 汇总最终结果，完成报告、短演示、Poster、个人贡献说明和一个小型未来实验。
+1. 补一个含任务输入、中间工具调用/观察、后续决策与最终结果的 A/C 短演示；交接文档推荐任务 548。
+2. 完成正式个人贡献说明，确认团队成员、学号、组号及各交付物中的信息一致。
+3. 交接并检查受控提交包中的完整轨迹、运行元数据、评审明细与私有 mapping；原文不需要公开。
+4. 补记 secondary reviewer 的具体模型版本/提示与使用成本（有记录则填，无记录则注明），核对最终提交清单。
+5. 进行课程最终提交。当前无需再选 alpha 或重复 50-task 评估。
 
 第二个候选层、继续修订配对或 decision-point steering 都可以作为有明确问题的小型后续实验，但不是 PDF 强制的额外搜索；三个非零强度已经用满，不再增加候选值。
 
-## 9. 将本文件夹上传到自己的 GitHub
+## 9. 分支协作
 
-在 GitHub 建立空仓库后，于本文件夹根目录执行，并替换仓库地址：
+本文件夹已合并整理对方交付分支中的材料和本次 GPU 日志/进度说明补充，供用户手动更新自己的 GitHub 仓库。当前目录是用于手动发布的本地版本，不代表 GitHub 默认分支已经更新。
+
+将本目录内的文件按现有相对路径复制到你自己的 Git checkout，检查差异后，由你手动提交和推送；不要把整个 `project4_github` 再作为一层子文件夹放到仓库里。目标分支和是否合并由你选择。下面只是手动操作参考，助手不执行：
 
 ```bash
-git init
+git status
+git diff
 git add .
-git commit -m "Organize Project 4 handoff and development results"
-git branch -M main
-git remote add origin https://github.com/YOUR_ORG/project4-agent-safety.git
-git push -u origin main
+git commit -m "Update GPU usage and final handoff notes"
+git push
 ```
 
 `.gitignore` 保留本目录附带的结果和向量，排除模型权重、第三方 checkout、虚拟环境、缓存、临时运行锁与按上述命令产生的 `*_repro` 新结果。

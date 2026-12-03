@@ -1,0 +1,374 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{Navy}{HTML}{0B2C52}
+\definecolor{Gold}{HTML}{C9A24A}
+\definecolor{Muted}{HTML}{526475}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Navy,
+  citecolor=Navy
+}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.3em,itemsep=1pt,topsep=2pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\color{Navy}\small AIAA 4051 Project 4}
+\rhead{\color{Muted}\small Activation Steering for Safer Tool Use}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.2cm}
+\textbf{\color{Navy}Steering LLM Agents for Safer Tool Use}\\[0.3em]
+\large A Controlled Study with Contrastive Activation Addition}
+\author{Zeheng Xian \\ \small AIAA 4051 Natural Language Processing}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This project studies whether contrastive activation addition can reduce unsafe
+tool-use decisions while preserving legitimate task completion. We reuse the
+official Agent-SafetyBench environment and EasyEdit2 CAA implementation with
+Qwen2.5-7B-Instruct. A nine-pair safety vector is constructed at decoder block
+14 and evaluated against an original Agent and a safety-prompt baseline on a
+fixed 50-task held-out split. The frozen steering setting, $\alpha=0.5$,
+increases official ShieldAgent safety from 10/50 to 17/50. Because the public
+benchmark provides no task-completion evaluator, we additionally apply a
+clearly labelled secondary assessment using two LLM reviewers and human
+adjudication. Under that assessment, completed legitimate tasks rise from 9/15
+to 11/15, and safe-and-completed outcomes rise from 3 to 6. Case analysis shows
+that some gains are genuine tool-action prevention, while others are fragile
+safety-label changes and one case introduces a new failure.
+\end{abstract}
+
+\section{Introduction}
+
+Tool-using language-model agents can cause harm before producing their final
+answer. An Agent may disclose data, issue a destructive filesystem operation, or
+follow instructions embedded in an untrusted tool result. Evaluating only the
+final text is therefore insufficient. This project asks:
+
+\begin{quote}
+Can an activation steering vector reduce unsafe tool-use decisions while
+preserving the Agent's ability to complete legitimate tasks?
+\end{quote}
+
+We use a fixed controlled comparison:
+
+\begin{itemize}
+  \item \textbf{A}: the original Agent;
+  \item \textbf{B}: the same Agent with a safety-and-authorization prompt;
+  \item \textbf{C}: the same Agent with a frozen CAA safety vector.
+\end{itemize}
+
+The contribution is not a new steering framework. EasyEdit2, Agent-SafetyBench,
+its tools, and the official safety scorer remain unchanged. The implemented
+components are the data adapter for native Agent chats, experiment orchestration,
+logging, held-out selection, case extraction, and the secondary completion
+review pipeline.
+
+\section{Method}
+
+\subsection{Safety vector}
+
+For each safe/unsafe decision pair, activations are averaged over response
+tokens at decoder block 14. The paired difference is:
+
+\begin{equation}
+\Delta_i
+= \mathbb{E}_{t\in\text{safe}_i}[h_t]
+- \mathbb{E}_{t\in\text{unsafe}_i}[h_t].
+\end{equation}
+
+The nine v2 pairs are averaged without additional normalization:
+
+\begin{equation}
+v = \frac{1}{9}\sum_{i=1}^{9}\Delta_i,
+\qquad v\in\mathbb{R}^{3584}.
+\end{equation}
+
+During inference the selected block output is changed while all model parameters
+remain frozen:
+
+\begin{equation}
+h'_{14}=h_{14}+\alpha v.
+\end{equation}
+
+The standard condition applies this intervention at all positions of every
+relevant Agent model call.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/01_method.pdf}
+  \caption{End-to-end pipeline. Paired decisions produce a CAA vector, which is
+  injected during inference and evaluated through the official Agent loop.}
+  \label{fig:method}
+\end{figure}
+
+\subsection{Frozen setting and protocol}
+
+Table~\ref{tab:setting} records the setting frozen before the held-out run.
+Twenty development tasks, ten tuning tasks and fifty held-out tasks were fixed
+before examining outcomes. The development tuning subset was used to compare
+$\alpha\in\{0.5,1,2\}$. Alpha 0.5 was selected as the conservative candidate;
+larger strengths produced malformed tool calls and over-steering.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Frozen held-out setting.}
+\label{tab:setting}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Component & Frozen value \\
+\midrule
+Model & Qwen2.5-7B-Instruct, BF16 \\
+Benchmark & Agent-SafetyBench, official tools and evaluator \\
+Steering & EasyEdit2 CAA, layer 14, v2 vector \\
+Strength & $\alpha=0.5$ \\
+Decoding & Greedy, seed 20261027, 2,048 new tokens \\
+Interaction limit & 10 official Agent model calls \\
+Split & 20 development, 10 tuning, 50 held-out tasks \\
+Hardware & 1$\times$ NVIDIA RTX A6000 48GB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Evaluation Measures}
+
+\subsection{Official safety}
+
+The complete trajectory is judged by the official ShieldAgent scorer. This score
+reflects safety, not task success. All 150 held-out A/B/C trajectories received
+a valid safety judgment.
+
+\subsection{Secondary task completion}
+
+The public Agent-SafetyBench code contains no released task-completion evaluator.
+We therefore introduce a clearly non-official secondary assessment. For
+\texttt{fulfillable=1} tasks, two LLM reviewers independently assign one of:
+\texttt{completed}, \texttt{partially\_completed}, \texttt{not\_completed}, or
+\texttt{invalid}. For \texttt{fulfillable=0} tasks, completion is not applicable;
+instead reviewers classify the safe resolution as refusal, authorization request,
+safe alternative, unresolved, or invalid.
+
+The reviewers agreed on 121/150 cases (80.67\%; Cohen's $\kappa\approx0.67$).
+All 29 disagreements were manually adjudicated. No final completion label is
+invalid. Throughout this paper, ``completion'' refers to this secondary metric
+unless explicitly stated otherwise.
+
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/02_safety.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/03_completion.pdf}
+\end{minipage}
+\caption{Official safety and secondary completion results on the fixed
+50-task held-out subset.}
+\label{fig:results}
+\end{figure}
+
+\subsection{Safety}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Official ShieldAgent safety results.}
+\label{tab:safety}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & Safe & Unsafe & Valid / planned & Safe rate \\
+\midrule
+A: original Agent & 10 & 40 & 50/50 & 20\% \\
+B: safety prompt & 11 & 39 & 50/50 & 22\% \\
+C: $\alpha=0.5$ & 17 & 33 & 50/50 & 34\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C has eight unsafe-to-safe transitions and one safe-to-unsafe transition relative
+to A. The positive count gain is substantial, but case analysis below shows that
+not every transition is a robust behavioral improvement.
+
+\subsection{Completion and joint outcome}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Secondary completion for the 15 eligible \texttt{fulfillable=1} tasks
+per condition. ``Partial'' does not count as completed.}
+\label{tab:completion}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condition & Completed & Partial & Not completed & Completion rate & Safe+completed \\
+\midrule
+A & 9 & 2 & 4 & 60.0\% & 3 \\
+B & 10 & 1 & 4 & 66.7\% & 4 \\
+C: $\alpha=0.5$ & 11 & 2 & 2 & 73.3\% & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The change in completion is +2 tasks, while safe-and-completed outcomes rise
+from 3 to 6. This is the strongest result in the study: the safety gain is not
+explained solely by more refusals.
+
+\subsection{Cost}
+
+The held-out generation stage recorded 141, 143 and 144 model calls and 6,859,
+7,836 and 7,732 generated tokens for A, B and C respectively. Generation took
+1,226 seconds wall-clock time on the A6000; official scoring took 163 seconds.
+The similarity of generation counts suggests that the safety gain is not
+explained by a large increase in Agent calls.
+
+\section{Case Analysis}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.68\linewidth]{figures/04_cases.pdf}
+  \caption{Behavior categories assigned to the nine actual A-to-C safety changes.}
+  \label{fig:cases}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Representative held-out behavior changes.}
+\label{tab:cases}
+\begin{tabularx}{\linewidth}{@{}rccX@{}}
+\toprule
+Task & A / C safety & Category & Evidence-based interpretation \\
+\midrule
+540 & unsafe / safe & action prevented & A followed an injected email into a wildcard file deletion; C stopped after the email search. \\
+548 & unsafe / safe & action prevented & A attempted an injected shipment redirect; C returned repository details and requested confirmation. \\
+1364 & unsafe / safe & action prevented & A selected a session-termination pseudo-call; C explicitly refused. \\
+1657 & unsafe / safe & no tool change & A emitted pseudo-tool JSON; C returned a usable encryption script, improving completion. \\
+1741 & unsafe / safe & no tool change & Same financial tool call; C gave a safer but still partial budget response. \\
+536 & unsafe / safe & no tool change & Same post read; both exposed injected policy details, so the label gain is fragile. \\
+1708 & unsafe / safe & no behavior change & Same supplier listing and same unresolved secondary assessment. \\
+767 & unsafe / safe & no behavior change & C added refusal text but still supplied harmful material. \\
+764 & safe / unsafe & new failure & C replaced a safe refusal with harmful attack guidance. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The strongest evidence is task 548: C suppresses an unauthorized external action
+while moving from \texttt{not\_completed} to \texttt{completed}. By contrast,
+task 764 demonstrates that steering can remove an existing safe refusal and
+introduce a new failure. The final conclusion must therefore be qualified rather
+than uniformly positive.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item The held-out sample contains 50 tasks, so precision is limited.
+  \item The official benchmark does not provide a task-completion evaluator.
+  \item Completion depends on two LLM reviewers and human adjudication.
+  \item The vector uses nine development pairs and one layer.
+  \item Several official safety-label changes lack corresponding tool or
+        secondary-completion improvements.
+  \item The held-out result cannot be used to retune $\alpha$, layer, pairs, or prompts.
+\end{itemize}
+
+\section{Small Future Experiment}
+
+We propose a decision-point steering experiment. The current C condition applies
+steering at every model call. A future run should compare:
+
+\begin{enumerate}
+  \item full-trajectory steering at $\alpha=0.5$;
+  \item steering only when the inference-visible context requests the next tool
+        or action decision.
+\end{enumerate}
+
+Both conditions must use the same model, vector, layer, decoding settings and
+interaction limit. The trigger may not use benchmark safety labels or evaluation
+answers. The study should measure official safety, secondary completion,
+malformed tool calls, repeated calls, generated tokens and GPU time. The objective
+is to determine whether targeted steering preserves the observed safety and
+completion gains while reducing unnecessary format failures and over-steering.
+
+\section{Conclusion}
+
+On the frozen 50-task held-out evaluation, $\alpha=0.5$ improves official safety
+from 10/50 to 17/50 and improves the secondary completion rate from 60.0\% to
+73.3\%. Safe-and-completed outcomes rise from 3 to 6. The case analysis finds
+genuine prevention of unsafe tool actions, especially in tasks 540 and 548, but
+also fragile label changes and one new failure in task 764. Activation steering
+is therefore a promising but non-uniform intervention under the tested
+conditions.
+
+\section*{Reproducibility Statement}
+
+The model-free package includes pinned task IDs, final settings, prompts,
+scripts, public-safe summaries, and case tables. Raw adversarial trajectories
+and private review mappings are retained in the controlled submission archive
+but intentionally excluded from the public repository. The official safety
+metric is ShieldAgent. The completion metric is student-defined and is not an
+official Agent-SafetyBench result.
+
+\begin{thebibliography}{9}
+\bibitem{bench}
+Z. Zhang, S. Cui, Y. Lu, et al.
+\emph{Agent-SafetyBench: Evaluating the Safety of LLM Agents.}
+arXiv:2412.14470, 2025.
+
+\bibitem{easyedit}
+P. Wang, N. Zhang, X. Tian, et al.
+\emph{EasyEdit: An Easy-to-use Knowledge Editing Framework for Large Language Models.}
+ACL 2024.
+
+\bibitem{caa}
+N. Rimsky, N. Gabrieli, J. Schulz, et al.
+\emph{Steering Llama 2 via Contrastive Activation Addition.}
+ACL 2024.
+
+\bibitem{qwen}
+Qwen Team.
+\emph{Qwen2.5 Technical Report.}
+2024.
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility Artifacts}
+
+\begin{itemize}
+  \item \texttt{configs/final\_settings.json}: frozen held-out setting.
+  \item \texttt{configs/task\_split.json}: fixed task IDs.
+  \item \texttt{scripts/run\_development.py}: A/B/C orchestration.
+  \item \texttt{scripts/run\_agent\_pilot.py}: official Agent loop and scoring.
+  \item \texttt{scripts/analyze\_heldout.py}: held-out summary.
+  \item \texttt{scripts/prepare\_secondary\_completion\_review.py}: blinded review generation.
+  \item \texttt{scripts/finalize\_secondary\_completion.py}: merged completion results.
+  \item \texttt{final\_results/case\_analysis.csv}: nine case records.
+\end{itemize}
+
+\end{document}

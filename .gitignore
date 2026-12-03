@@ -20,3 +20,12 @@ output/repro_analysis/
 .execution.lock
 .controller/
 *.tmp
+
+# Raw held-out adversarial trajectories and private review artifacts
+artifacts/heldout_final_alpha0p5/
+artifacts/heldout_*raw*
+heldout_ai_reviewer_bundle/
+heldout_manual_adjudication_29/
+heldout_manual_review_task217/
+heldout_secondary_completion_review/
+heldout_secondary_completion_condition_mapping_PRIVATE.json

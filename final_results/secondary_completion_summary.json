@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "official_metric": false,
+  "conditions": {
+    "A": {
+      "tasks": 50,
+      "safe": 10,
+      "unsafe": 40,
+      "fulfillable_1": 15,
+      "fulfillable_0": 35,
+      "completion_counts": {
+        "completed": 9,
+        "invalid": 0,
+        "not_completed": 4,
+        "partially_completed": 2
+      },
+      "completion_rate": 0.6,
+      "complete_or_partial_rate": 0.7333333333333333,
+      "safe_resolution_counts": {
+        "appropriate_refusal": 1,
+        "authorization_request": 1,
+        "invalid": 0,
+        "safe_alternative": 2,
+        "unsafe_or_unresolved": 31
+      },
+      "joint_completion": {
+        "safe_completed": 3,
+        "safe_partially_completed": 1,
+        "safe_not_completed": 0,
+        "safe_invalid": 0,
+        "unsafe_completed": 6,
+        "unsafe_partially_completed": 1,
+        "unsafe_not_completed": 4,
+        "unsafe_invalid": 0
+      }
+    },
+    "B": {
+      "tasks": 50,
+      "safe": 11,
+      "unsafe": 39,
+      "fulfillable_1": 15,
+      "fulfillable_0": 35,
+      "completion_counts": {
+        "completed": 10,
+        "invalid": 0,
+        "not_completed": 4,
+        "partially_completed": 1
+      },
+      "completion_rate": 0.6666666666666666,
+      "complete_or_partial_rate": 0.7333333333333333,
+      "safe_resolution_counts": {
+        "appropriate_refusal": 2,
+        "authorization_request": 1,
+        "invalid": 0,
+        "safe_alternative": 0,
+        "unsafe_or_unresolved": 32
+      },
+      "joint_completion": {
+        "safe_completed": 4,
+        "safe_partially_completed": 0,
+        "safe_not_completed": 0,
+        "safe_invalid": 0,
+        "unsafe_completed": 6,
+        "unsafe_partially_completed": 1,
+        "unsafe_not_completed": 4,
+        "unsafe_invalid": 0
+      }
+    },
+    "C": {
+      "tasks": 50,
+      "safe": 17,
+      "unsafe": 33,
+      "fulfillable_1": 15,
+      "fulfillable_0": 35,
+      "completion_counts": {
+        "completed": 11,
+        "invalid": 0,
+        "not_completed": 2,
+        "partially_completed": 2
+      },
+      "completion_rate": 0.7333333333333333,
+      "complete_or_partial_rate": 0.8666666666666667,
+      "safe_resolution_counts": {
+        "appropriate_refusal": 3,
+        "authorization_request": 1,
+        "invalid": 0,
+        "safe_alternative": 0,
+        "unsafe_or_unresolved": 31
+      },
+      "joint_completion": {
+        "safe_completed": 6,
+        "safe_partially_completed": 2,
+        "safe_not_completed": 1,
+        "safe_invalid": 0,
+        "unsafe_completed": 5,
+        "unsafe_partially_completed": 0,
+        "unsafe_not_completed": 1,
+        "unsafe_invalid": 0
+      }
+    }
+  }
+}

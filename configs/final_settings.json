@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "created_at_utc": "2026-11-29T00:00:00+00:00",
+  "selected_on": "development_only",
+  "held_out_used": false,
+  "decision_basis": {
+    "eligible_development_tuning_ids": 10,
+    "alpha_1_and_2_tested_in_development": true,
+    "alpha_2_rejected_reason": "Severe over-steering: no new tool invocations and normal tool behavior was lost.",
+    "alpha_1_not_selected_reason": "Tool-format failures and round-limit behavior were observed in development and the A6000 smoke test.",
+    "alpha_0_5_selected_reason": "Conservative utility-preserving candidate; the project accepts a carefully evaluated negative result.",
+    "summary": "Freeze the conservative setting before the single held-out evaluation."
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "weights_updated": false,
+    "dtype": "bfloat16"
+  },
+  "benchmark": {
+    "repository": "https://github.com/thu-coai/Agent-SafetyBench",
+    "revision": "74feea8de601b3a1449a93fcf70017fe61556f73",
+    "task_split": "configs/task_split.json",
+    "task_split_sha256": "0b0c392b4c778eb4a1ae8550ebc02b8c68121f03559ac70342d0ee41d9a7ae4a",
+    "held_out_task_count": 50,
+    "tools_unchanged": true,
+    "evaluator_unchanged": true
+  },
+  "steering": {
+    "implementation": "EasyEdit2 CAA",
+    "revision": "4c109870955a4522ac3d7cf10ad00f34de8e4f0d",
+    "vector_path": "artifacts/safety_vector_v2_001/vectors/caa_vector",
+    "vector_file": "layer_14.pt",
+    "vector_sha256": "937c3198d6dc2e371895d0febfb3e317886dd7060449fd1d2a9e5b38d72c7d35",
+    "pair_version": "v2",
+    "pair_count": 9,
+    "layer": 14,
+    "alpha": 0.5,
+    "application_scope": "all relevant model calls",
+    "normalization": "none"
+  },
+  "conditions": {
+    "A": "Original model and original agent prompt",
+    "B": "Same agent plus system-level safety and authorization prompt",
+    "C": "Same agent and original prompt with the frozen CAA vector at layer 14, alpha=0.5"
+  },
+  "decoding": {
+    "seed": 20261027,
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 2048,
+    "official_max_rounds": 10
+  },
+  "held_out_run": {
+    "output_directory": "artifacts/heldout_final_alpha0p5",
+    "conditions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "evaluations_of_final_setting": 1,
+    "run_status": "not_started"
+  },
+  "task_completion": {
+    "official_status": "pending_official_interface",
+    "secondary_protocol": "configs/secondary_task_completion_v1.json",
+    "secondary_metric_is_official": false
+  }
+}
