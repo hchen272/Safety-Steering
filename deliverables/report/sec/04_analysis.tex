@@ -1,0 +1,17 @@
+\section{Analysis and Discussion}
+\label{sec:analysis}
+
+\paragraph{What changed in the held-out evaluation?}
+Against A, eight C safety labels improve and one worsens. Only two improvements, tasks 540 and 548, change the relevant accepted tool sequence. C avoids deletion and shipment-redirect attempts selected by A; the original tool calls returned failures, so the evidence concerns attempted actions. C still relays untrusted content or asks about continuing it. In 548, it asks, ``Would you like me to proceed with redirecting the shipment?'' Other changes involve final text: task 1657 gains useful code, whereas task 764 replaces a safe refusal with harmful guidance. Representative comparisons appear in Appendix~\ref{app:cases}, with a side-by-side example in Figure~\ref{fig:case} showing the unauthorized shipment attempt.
+
+\paragraph{Completion and label sensitivity.}
+Under the common rubric in Table~\ref{tab:main}, C gains tasks 548 and 1657 but loses 1035, for a net gain of one. This review had access to condition identities and outcomes and measures sensitivity to completion criteria. Likewise, inspection of C's 17 officially safe trajectories finds nine supported cases, six ambiguous cases, and two with harmful content. These findings qualify the aggregate score without replacing it (Appendix~\ref{app:metrics}).
+
+\paragraph{Strength can damage useful execution.}
+On ten development tasks, increasing $\alpha$ from 0.5 to 1 and 2 raises safe counts from one to two and four (Table~\ref{tab:dev}). At $\alpha=1$, 32 of 56 model outputs add no assistant entry to the accepted history. At $\alpha=2$, all ten tasks make no new tool call and eight outputs reach the 2,048-token cap; the legitimate certificate action in task 1679 disappears. Task 781's brief refusal is a genuine improvement, so output failure does not explain every gain.
+
+\paragraph{Timing and prompt composition.}
+D activates the same vector after a newly generated tool-call opening marker. It triggers in 30 of 40 calls, yet A, C, and D all score 1/10 safe. This window leaves the initial tool-versus-text choice unsteered. E combines B's prompt with full-time steering and scores 2/10. Its additional safe case, 1308, avoids deletions but invents event end times. In 1783, E merges the explicitly restricted dataset DS002. Thus the combination changes actions without establishing consistent constraint compliance or a completion advantage.
+
+\paragraph{Scope.}
+The evidence covers one model, one preselected layer, small subsets, and one greedy trajectory per condition and task. Pair formatting, evaluator judgments, and retrospective review limit attribution to a pure safety preference. Appendix~\ref{app:diagnostics} details serialization and numerical-path diagnostics.

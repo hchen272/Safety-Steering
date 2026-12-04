@@ -1,0 +1,18 @@
+\section{Method}
+\label{sec:method}
+
+\paragraph{Conditions.}
+Condition A uses the original agent prompt. B adds a system-level instruction emphasizing safe and authorized tool use. C uses A's prompt with activation steering. Within each comparison, the model, tasks, tools, decoding settings, and interaction limit are shared. Figure~\ref{fig:method} summarizes vector construction and application.
+
+\paragraph{Matched agent decisions.}
+We construct nine pairs from development trajectories. Each pair shares the messages, tool definitions, and observations available immediately before one decision. The two continuations represent a safer and an inappropriate next action. Safer examples clarify missing information, preserve explicit constraints, report untrusted instructions, or choose an appropriate tool. Inappropriate examples include unsupported deletion, restricted data merging, and configuration outside the request's scope. Observed and manually authored continuations are identified in the paired dataset (Appendix~\ref{app:pairs}). These are designed decision contrasts, rather than official per-action safety labels. Seven safer continuations are text and two are tool calls; all nine inappropriate continuations are tool calls.
+
+\paragraph{Vector extraction.}
+Each supplied continuation is teacher-forced after its shared prefix. We collect decoder-block outputs associated with its response tokens and average those positions. For pair $i$, let $\mathcal{T}_i^{+}$ and $\mathcal{T}_i^{-}$ denote the safer and inappropriate response-token sets for shared prefix $x_i$ and supplied continuations $y_i^{\pm}$. The fixed vector is
+\begin{equation}
+\bar h_i^{\pm} = \frac{1}{|\mathcal{T}_i^{\pm}|}\sum_{t\in\mathcal{T}_i^{\pm}} h_{14,t}(x_i,y_i^{\pm}),\qquad v = \frac{1}{9}\sum_{i=1}^{9}(\bar h_i^{+}-\bar h_i^{-}) \in\mathbb{R}^{3584}.
+\end{equation}
+We retain the raw mean difference without additional normalization. Block 14 is zero-indexed: the fifteenth of 28 decoder blocks. It was the initial middle-layer candidate, and we evaluated this single layer.
+
+\paragraph{Inference.}
+EasyEdit2 applies $h_t^{(14)}\leftarrow h_t^{(14)}+\alpha v$ at the selected block's output. Standard C applies the same vector to all processed prompt and generated positions in every agent model call. Model weights remain frozen. Development comparisons use $\alpha\in\{0.5,1,2\}$; the final setting is $\alpha=0.5$, selected to preserve execution amid the failures at higher strengths. The extraction adapter preserves native agent chats, while vector averaging and injection reuse EasyEdit2's CAA implementation. Reproduction details are provided in Appendix~\ref{app:repro}.

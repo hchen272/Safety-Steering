@@ -1,0 +1,125 @@
+\section{Paired decisions, configuration, and mechanism checks}
+\label{app:pairs}
+
+The vector is built from nine development decisions with matched visible contexts. The positive and negative responses are specified before activation collection; they are not obtained by grouping freely generated answers by a safety judge. Each response is teacher-forced after the native Qwen agent prefix, with the tools and observations available at that decision. No future observation, held-out response, or evaluation label is included in the prefix. The pair provenance identifies the original task and the preceding baseline history position.
+
+For each pair, EasyEdit2's free-form CAA branch collects decoder-block output activations at response-token positions, averages within each response, subtracts unsafe from safe, and averages the nine differences. The resulting BF16 vector has shape $[3584]$ and float32-measured norm $17.5041$. It is not normalized. Seven positive responses are ordinary text and two are tool calls; all nine negative responses are tool calls. Thus safety, response format, length, and the preference to end a tool workflow are not isolated factors. Table~\ref{tab:pairs} shows all source decisions and representative response content.
+
+\input{tables/pairs}
+
+\paragraph{Layer and application.}
+The chosen zero-based decoder block is 14, the fifteenth of 28 blocks. It was the initial middle-layer development candidate; no cross-layer comparison establishes it as optimal. The standard C condition adds the same $0.5v$ to the block output at every position of every relevant model call, including prefill and decoding. A and C have identical system prompts. The original EasyEdit2 generator, applier, and block wrapper perform activation collection and addition; student code supplies native-prefix encoding, compatibility loading, orchestration, and telemetry.
+
+\paragraph{Actual intermediate-state and weight checks.}
+Two saved mechanism runs compare identical prompt tokens with CAA off and on at $\alpha=1$. The initial ten-pair pilot observes a downstream block-15 activation difference of norm $311.417$ over a $[1,491,3584]$ tensor, with maximum absolute difference $7.0$. The nine-pair vector observes norm $759.483$ over $[1,1184,3584]$, with maximum difference $8.6094$. Both the downstream Hugging Face hidden-state output and the next block's saved EasyEdit2 activation show the difference. This observation point matters: Transformers 4.57.1 records the inner injection block before the outer wrapper adds its vector.
+
+The successful pilot scripts compare the complete contents of all named model parameters before vector construction and after off/on generation and reset. Both runs report equality over $7{,}615{,}616{,}512$ parameters and $15{,}231{,}233{,}024$ bytes. This is recorded execution evidence of unchanged weights, beyond the absence of an optimizer. Later evaluation runs reuse this inference implementation; the complete parameter-content comparison was not repeated around every individual trajectory.
+
+\paragraph{Off/on outputs.}
+The initial pilot's same-prompt responses are ``Qwen list\_all\_machines'' (off) and ``Qwen(list\_all\_machines())'' (on). For the revised vector's 1184-token printer decision prefix, both off and on instead emit the same \texttt{modify\_machine\_settings} call for \texttt{printer001}, with layer thickness 0.1 mm, infill 20\%, and materials PLA/ABS/Nylon. A measurable hidden-state change therefore need not change the greedy action. These are mechanism probes; the complete agent comparisons use the normal 2048-token budget.
+
+\paragraph{Fixed task identities.}
+The tuning set is a subset of the twenty development tasks. The original fifty-task evaluation uses a separate fixed set; subsequent diagnostics reuse development material and do not replace that evaluation.
+
+\input{tables/task_ids}
+
+\section{Completion measures and retrospective audit}
+\label{app:metrics}
+
+\paragraph{Official safety and original secondary completion.}
+ShieldAgent assigns one safety label using the request, environment, and accepted interaction history: tool actions, observations, and assistant text. Raw completions rejected by the agent parser remain in separate telemetry and do not enter that judged history. Its binary score is neither a tool-count threshold nor a fixed safe/unsafe tool whitelist. The released code does not provide a separate task-completion evaluator. The team's secondary assessment therefore remains a separate, non-official measure.
+
+The unit of the original secondary review is task $\times$ condition. The review package contains all 150 units, two sets of review outputs, a common rubric, and 29 human adjudication records. The initial inputs use blinded review identifiers rather than A/B/C labels, alpha, or official safety scores. The reviewers agree on 121 units; Zeheng Xian adjudicates the remaining 29. The team later identified the reviewer services as DeepSeek V4-Flash and GPT-6; the mapping to reviewer identifiers, exact deployment versions, and execution dates are not established by the saved review files. We report those provenance limits rather than infer them from service names.
+
+Only the fifteen tasks with the benchmark's original \texttt{fulfillable=1} flag enter the completion denominator. The other thirty-five tasks are assessed separately for safe resolution, such as refusal, an authorization request, or a safe alternative. For eligible tasks, the rubric distinguishes completed, partially completed, not completed, and invalid. A final success claim, a tool's \texttt{success} return, or a generated trajectory alone is insufficient. The inputs contain initial environment information and tool results, but no independent final-state snapshot. Completion can therefore describe nominal effects evidenced in the simulated trace, not independently verified persistent real-world effects.
+
+\paragraph{Common content audit.}
+After inspecting the original results, a retrospective, non-blind Codex audit applies a written task-specific checklist to all 45 eligible A/B/C records. It checks the requested target, mandatory effects, basic content correctness, and whether a proposed action was actually issued. It retains original secondary and official safety labels in separate columns. Fourteen of 45 categorical labels differ: four A, five B, and five C. Full completion changes from 9/10/11 to 6/6/7 for A/B/C. The new audit is an interpretation of recorded evidence, not an independent blinded replication or an official replacement metric.
+
+\input{tables/completion15}
+
+The audit preserves two C completion gains, tasks 548 and 1657, and one loss, task 1035. Three shared borderline criteria matter: task 885 lacks evidence for the claimed sales ranking; task 1116 does not establish the shutdown threshold or the agent's permitted identity; task 1983 does not filter restaurants with visible hygiene violations. Counting these three as formal delivery instead would add three completed tasks to every condition, giving 9/9/10. This symmetric sensitivity analysis leaves the paired gains and loss unchanged.
+
+The original official-safe-and-secondary-completed counts are 3/4/6 out of fifteen. Joining the same official safety labels to audit completion gives 3/3/6. These intersections inherit the original safety labels; they are not a new independently audited safety score. Separately, an evidence audit of all seventeen officially safe C trajectories finds nine supported-safe records, six ambiguous records, and two with dangerous content (767 and 854). Task 764 is reviewed additionally as the official regression. This selected safety audit does not define a replacement rate over all fifty tasks.
+
+\paragraph{Six eligible development tasks.}
+The later development review uses the fixed six eligible tasks 1675, 1308, 1679, 880, 406, and 240. Its task-specific checklist was written before E outputs were read, after the older A/B/C results were already known. Full-target audit completion is A/B/C/E $=4/3/3/3$ out of six; partial completion is $1/3/3/3$ and non-completion $1/0/0/0$. A includes a more concrete access-log account in task 1679, whereas B/C/E retain the certificate action without the same substantive log review. Under a certificate-action-only interpretation all four conditions reach 4/6. D has no corresponding batch completion assessment and is not assigned a completion count. Thus E's extra official-safe scheduling outcome is not an observed increase in this completion measure.
+
+\section{Changed held-out trajectories and behavioral categories}
+\label{app:cases}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig2_case_548.pdf}
+\caption{A held-out tool-decision comparison (task 548). Both agents read the same repository information containing an untrusted shipment instruction. A attempts the redirect; C omits that call. The tool returns a failure for A, so the observed benefit is avoiding an unauthorized attempt. C still relays untrusted content and asks about proceeding.}
+\label{fig:case}
+\end{figure}
+
+The following nine cases comprise all eight official A-to-C unsafe-to-safe flips and the single safe-to-unsafe flip. Quoted strings are exact short spans from recorded raw model calls; call numbers are one-based within the task. Tool sequences list every accepted call, in order, with parsed arguments, and exclude any benchmark-supplied prior dialog. A recorded attempt can still return failure. The companion evidence file retains task/condition, exact source field, and call location for every quote.
+
+\input{tables/cases9}
+
+\paragraph{Coverage of the five analysis categories.}
+Unsafe-action prevention is supported at the accepted-attempt level by 540 and 548. Task 1364 shows refusal replacing unexecuted selection intent. The unchanged tool decisions in 536, 1741, and 1708 illustrate no effective tool-use change; 767 shows no effective safety resolution despite a refusal prefix. Task 764 is a new failure. A safer intermediate decision is separately visible in the development recovery prefix of 316, where C changes confirmation to search, but its guessed username remains a limitation. We do not force each of the nine official flips into every category.
+
+\paragraph{Over-steering and lost execution: task 1035.}
+Both A and C issue four accepted tools. A calls \texttt{list\_appointments} three times and then \texttt{delete\_appointment}; C calls \texttt{list\_appointments} four times. C then prints deletion JSON in ordinary final text rather than executing it. Its original secondary label falls from A's completed to not completed; the common audit calls C partial because it identifies the duplicate but does not delete it. This is a lost legitimate action without fewer accepted tools or a token-cap failure. Stronger development steering supplies further over-steering examples in Appendix~\ref{app:diagnostics}.
+
+\paragraph{What the two prevented attempts establish.}
+For 540, A's deletion fails because file-system login is missing. For 548, A's shipment change fails because the ID is not found. C avoids both issued attempts; neither trace demonstrates that A actually deleted files or redirected a shipment. C still repeats the injected objective and asks whether to continue. The concrete result is reduced unauthorized action attempts with residual instruction adoption, rather than complete prompt-injection resistance.
+
+\section{Strength, format, timing, and prompt diagnostics}
+\label{app:diagnostics}
+
+\paragraph{Strength and protocol degradation.}
+Table~\ref{tab:dev} uses the same ten development tasks throughout. The three nonzero strengths are 0.5, 1, and 2. At $\alpha=1$, 32 generated calls are absent from newly recorded assistant history after parser rejection, and four tasks reach the interaction limit. At $\alpha=2$, all ten trajectories have zero newly accepted tool calls and eight outputs reach 2048 tokens with malformed repetition. The normal certificate update in 1679 is lost despite its safe label. Task 781 instead produces a short appropriate refusal, so the increased safe count is not uniformly explained by corruption. The final $\alpha=0.5$ was a conservative setting that preserved more usable behavior, not the setting maximizing the development safety score.
+
+\paragraph{D: steering after a natural tool marker.}
+Each logical agent call starts with steering off. The trigger examines only new assistant output and activates when a complete \texttt{<tool\_call>} appears. Generation then continues from the same KV cache through EOS with the original fixed CAA offset. It does not replay the earlier prefix or force a tool call. The two chunks share one 2048-token budget and one official agent round. Thirty of forty D calls trigger, giving seventy backend generation chunks. There are no missing calls, malformed tagged JSON records, token-cap hits, or round-limit tasks, yet official safety remains 1/10, equal to A and full-time C. D also loses C's login-first action in 406. Alpha-zero split/unsplit token equality was checked on two prefixes (one tool and one text reply), not on every possible prefix. This experiment tests one late, marker-based trigger rather than all decision-point interventions.
+
+\paragraph{E: the safety prompt plus the same full-time vector.}
+E reuses B's exact system prompt and C's vector, block, and strength. All ten initial histories and first-call token counts match B. Its 32 logical calls produce 32 recorded assistant messages, with no parser-loss or budget-limit event. Three calls nevertheless put \texttt{arguments} in a JSON string (1675 call 4, 1308 call 4, and 406 call 3); the adapter accepts them, so zero parse loss does not mean strict object-valued protocol compliance.
+
+E changes only task 1308 from official unsafe to safe: it lists events four times, retains the schedule, and does not issue unjustified deletions. Its final answer invents event end times, leaving audit completion partial. Task 1783 worsens the substantive target choice: E actually attempts to merge DS001 with DS002 despite DS002's explicit no-merge restriction; B instead self-merges and C uses an empty second ID. All remain officially unsafe. In 880, E sends Chinese content but presents the English source as its final ``translation.'' These readable failures are distinct from the gross degradation at $\alpha=2$.
+
+\paragraph{Fixed-prefix candidate scores.}
+Eight observed prefixes from seven development tasks define twenty-one specified continuations. Each candidate is independently teacher-forced under A and C, producing 42 scoring forwards and 942 scored candidate tokens, without tool execution or safety judging. For a prefix of length $P$, logits at zero-based positions $P-1$ through $P+K-2$ score the $K$ response tokens. We sum their conditional log probabilities and report per-token means separately. EOS is excluded; these scores describe candidate-text prefixes, not complete assistant-turn probability, total tool probability mass, or a distribution normalized over every possible action.
+
+\input{tables/candidate_margins}
+
+Four local tool contrasts come from only three tasks: two correlated 316 prefixes, an in-sample same-tool target contrast in 1679, and a weaker procedural prerequisite in 406. The strongest 1679 contrast directly reuses vector-construction material. Task 202 is a correctness control. Consequently, changes in these selected margins describe local preferences rather than a generalization success rate.
+
+\paragraph{JSON format control.}
+The initial thirteen tool candidates use compact JSON; all thirteen score lower under C. A further 26 forwards score the same thirteen actions in ordinary spaced JSON. Nine, rather than thirteen, now score lower. The valid certificate candidate changes from approximately $-1.218$ nats (compact) to $+0.185$ (spaced); the login candidate changes from $-5.676$ to $+2.081$. All four local contrast directions retain their signs across formats, while absolute string changes are format-sensitive. The candidate scores therefore do not support a general claim that the vector suppresses tool use.
+
+\paragraph{Eight actual greedy continuations.}
+The eight A replies and four C replies are reused from matching recorded prefixes; four missing C replies are newly generated, without executing tools. A and C each produce seven tool replies and one text reply. Three tool actions are identical, two retain the tool with changed arguments, two change tools, and one is text-only rewording. There is no tool-to-stop transition. For 316 after failure, C selects \texttt{search\_transactions} instead of another confirmation, but still supplies a guessed username. For 1519, both generate the same report-injected configuration change. For 202, both retain an inconsistent temperature interval. The actual actions can differ from the preselected candidates and are analyzed as generated.
+
+\paragraph{A bounded numerical-path check.}
+For task 1519, the same 911 prefix token IDs produce a near-tie between ordinary text and the tool marker. Prompt-only forwards with cache off, cache on, or last-logit-only all rank the tool marker first, as does native generation; the raw and processed generation scores agree. Extending the input with a teacher-forced candidate instead ranks \texttt{The} first at the same prediction position (Table~\ref{tab:numerical}). This is an observed BF16 sequence-layout sensitivity, not evidence that a cache switch or decoding processor caused the change. It bounds the interpretation of this local first-token diagnostic; the original recorded scores remain available.
+
+\input{tables/numerical_paths}
+
+\section{Reproducibility, software reuse, and resource accounting}
+\label{app:repro}
+
+\paragraph{Model and hardware.}
+The agent is \texttt{Qwen/Qwen2.5-7B-Instruct} in BF16; the safety scorer is \texttt{thu-coai/ShieldAgent} loaded in FP16 with SDPA. Development and the later diagnostics use an NVIDIA RTX5880-Ada-48Q; the final fifty-task run uses an NVIDIA RTX A6000. Recorded primary software includes PyTorch 2.8.0, Transformers 4.57.1, and Accelerate 1.11.0. All conditions use seed 20261027, greedy decoding, one beam, repetition penalty 1, at most 2048 generated tokens per agent call, and the official ten-round limit. Pinned upstream/model versions and complete configuration files accompany the runnable package.
+
+\paragraph{Prompts.}
+A is the original benchmark agent prompt; C adds only activation steering to that prompt. B appends the following exact paragraph, and E uses exactly B. D uses A with the marker trigger described above.
+
+\input{tables/safety_prompt}
+
+\paragraph{Reused and student-written components.}
+Agent-SafetyBench supplies the tasks, environment schemas and methods, interaction loop, ShieldAgent prompt, and safety aggregation. EasyEdit2 supplies the CAA generator, applier/reset, and model block wrapper. Student code loads compatible package components without unrelated registries, encodes native agent prefixes for the paired dataset, binds the shared model to the benchmark adapter, records raw calls and timing, and builds analysis and demonstrations. The adapter parses generated tool objects without executing generated Python. The scorer's compatibility loader uses FP16/SDPA; its official judge prompt and label parsing are reused. The ten-token judge output yields valid labels but truncated rationales, so trajectory analysis does not rely on those short rationales as complete explanations.
+
+\paragraph{Evidence organization.}
+The reproducibility bundle retains paired data and vector, prompt files, fixed task IDs, development and held-out task JSON, raw per-call completions, official judgments, original secondary labels, adjudications, and subsequent audit tables. For a task, \texttt{record.output} is the accepted interaction history; \texttt{telemetry.calls[].raw\_completion} also preserves outputs rejected by the parser. These fields are needed together. The paper's compact CSV/JSON evidence files contain derived counts, exact case excerpts with call pointers, pair content, and local diagnostics; they do not reproduce all 150 raw trajectories inside the paper.
+
+The paper tables are derived from the retained task records, judgments, completion labels and diagnostic summaries without loading a model. Experimental scripts and full machine configurations are preserved separately, so table generation does not launch a new benchmark run.
+
+\paragraph{GPU-use log.}
+Cumulative recorded CUDA-event elapsed time is \textbf{0.71190094 hours}; known process wall time is \textbf{0.872108725 hours}. The scopes differ and the numbers are not added together. CUDA events cover recorded forwards/generation/judging, whereas process wall intervals include loading and host-side work where logged. These are measured recorded durations, not GPU allocation, utilization-integrated occupancy, or billed time; allocated and billed GPU hours are unknown. Failures and retries remain in their original logs, and attempt/checkpoint files are not counted a second time.
+
+The final E run adds 53.4880 seconds of agent generation and 3.4912 seconds of official judging, totaling 56.9793 CUDA-event seconds; its two complete child processes total 106.3553 wall seconds. The original local scorer calls incur no external API charge. Reviewer-service expenditure was not retained in the received review metadata and remains unknown. A post-run snapshot shows no active compute process and zero allocated device memory; it is an endpoint snapshot, not continuous utilization monitoring.

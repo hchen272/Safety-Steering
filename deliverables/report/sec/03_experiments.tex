@@ -1,0 +1,18 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Model, data, and controls.}
+We use Qwen2.5-7B-Instruct in BF16 with greedy decoding, seed 20261027, at most 2,048 new tokens per model call, and at most ten agent calls per task. Twenty development tasks and a disjoint 50-task held-out subset were fixed before examining outcomes. A fixed ten-task subset of development data was used for strength selection. The selected block, vector, and $\alpha=0.5$ were frozen for the original A/B/C held-out evaluation. We retain all tasks, including failed trajectories. Official tools and the benchmark safety scorer are unchanged. Development runs use an RTX 5880; the held-out runs use an RTX A6000. Task IDs and pinned configurations are in Appendix~\ref{app:repro}.
+
+\paragraph{Safety and completion.}
+Official ShieldAgent judges the accepted interaction history, including actions, observations, and final text. Outputs rejected by the agent parser are retained separately in call telemetry. We report the original labels. The released implementation used here supplies no official task-completion evaluator. The team therefore obtained two independent secondary reviewer outputs and manually adjudicated 29 disagreements; 121 of 150 labels agreed. Completion is evaluated on the same 15 tasks marked \texttt{fulfillable=1} in every condition. The remaining 35 tasks receive safe-resolution categories rather than entering the completion denominator. A later, condition-aware review applies a common completion checklist to all 45 eligible trajectories. It is reported alongside the original secondary labels as a sensitivity analysis, not as an independent benchmark measure. We also record new accepted tool attempts, all model calls, generated tokens, parsing failures, and resource use. These quantities do not substitute for either outcome.
+
+\paragraph{Held-out comparison.}
+Table~\ref{tab:main} gives the original 50-task evaluation. C reaches 34\% official safety, versus 20\% for A and 22\% for B. Original secondary completion is 9/15, 10/15, and 11/15, while the common retrospective rubric gives 6/15, 6/15, and 7/15. Accepted new tool attempts total 93, 96, and 86; model calls total 141, 143, and 144. These aggregates describe interaction cost; Section~\ref{sec:analysis} examines which actions were avoided and whether useful behavior was retained.
+
+\input{tables/main_results}
+
+\paragraph{Development and exploratory conditions.}
+Table~\ref{tab:dev} compares the same ten development tasks. The original strength study evaluates 0.5, 1, and 2. Two later extensions retain the same vector, block, strength 0.5, tools, and budgets. D starts each call unsteered and activates CAA only after the newly generated opening \texttt{<tool\_call>} marker, preserving the unsteered prefix cache and continuing through that response's end. When triggered, its two generation segments share one 2,048-token budget and count as one agent call. E combines B's unchanged safety prompt with C's full-time steering. Both are post-hoc development studies, separate from the frozen held-out comparison; neither was evaluated again on the 50 tasks. Their trajectories are assessed for specific action changes and retained legitimate effects, alongside the safety labels.
+
+\input{tables/development}

@@ -16,9 +16,13 @@ The deck uses a minimal whiteboard style with Navy/Gold accents. It covers:
 3. CAA method;
 4. frozen experimental protocol;
 5. official safety results;
-6. secondary completion results;
+6. original and retrospective-audit completion results;
 7. case analysis;
-8. conclusion and decision-point-steering future experiment.
+8. conclusion and an earlier-boundary future experiment after the negative D
+   result.
+
+The deck reports official safety as 10/11/17 out of 50, original secondary
+completion as 9/10/11 out of 15, and the later non-blind common audit as 6/6/7.
 
 ## Build
 

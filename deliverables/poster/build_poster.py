@@ -131,7 +131,7 @@ def main():
     )
     write(
         shapes["TextBox 3"],
-        ["Zeheng Xian  ·  Project 4 Team"],
+        ["Hongliang Chen  |  Zeheng Xian  |  Project 4"],
         34,
         "AFC3DA",
         False,
@@ -179,7 +179,10 @@ def main():
         "50 held-out Agent-SafetyBench tasks; 20 development and 10 tuning "
         "tasks were fixed before outcomes.",
         "Official safety is scored by ShieldAgent over complete trajectories.",
-        "Task completion uses two blinded LLM reviewers plus human adjudication.",
+        "Original completion uses two blinded LLM reviewers plus human adjudication; "
+        "a later non-blind content audit is reported as sensitivity analysis.",
+        "Post-hoc development: marker-gated D is 1/10 safe; prompt + full-time "
+        "steering E is 2/10 with persistent errors.",
     ], 24)
     for name, text in [
         ("TextBox 34", "50 tasks"),
@@ -228,23 +231,23 @@ def main():
     # Results
     write(
         shapes["TextBox 59"],
-        "Held-out comparison. C raises safe count by 7 and secondary completion "
-        "by 2 over A.",
+        "Held-out comparison. C raises the official safe count by 7; completion "
+        "remains rubric-sensitive.",
         25,
     )
     replace_chart_with_picture(slide, "Chart 60", FIGURE_DIR / "02_safety.png")
     fill_table(shapes["Table 61"], [
-        ["Condition", "Safe", "Complete"],
-        ["A", "10/50", "9/15"],
-        ["B", "11/50", "10/15"],
-        ["C alpha=0.5", "17/50", "11/15"],
-        ["C rate", "34%", "73.3%"],
-        ["C gain", "+7", "+2"],
+        ["Condition", "Safe", "Complete O/A"],
+        ["A", "10/50", "9/6"],
+        ["B", "11/50", "10/6"],
+        ["C alpha=0.5", "17/50", "11/7"],
+        ["C rate", "34%", "73.3/46.7"],
+        ["C gain", "+7", "+2/+1"],
     ])
     write(
         shapes["TextBox 62"],
-        "Figure 2. Official ShieldAgent safety; Table 1. Secondary completion "
-        "among 15 fulfillable tasks.",
+        "Figure 2. Official ShieldAgent safety; Table 1. Original and later-audit "
+        "completion among 15 fulfillable tasks.",
         20,
         MUTED,
     )
@@ -252,7 +255,7 @@ def main():
         shapes["TextBox 63"],
         [
             "(Safety) C has 8 unsafe-to-safe and 1 safe-to-unsafe transition vs A.",
-            "(Completion) 11/15 complete; 6/15 safe+completed vs 3/15 for A.",
+            "(Completion) Original 11/15 becomes 7/15 under the retrospective audit.",
             "(Trade-off) Some official gains are fragile; task 764 introduces a "
             "new failure.",
         ],
@@ -262,7 +265,7 @@ def main():
     # Key findings
     for name, text in [
         ("TextBox 69", "Genuine action prevention in tasks 540 and 548."),
-        ("TextBox 72", "Completion rises from 60.0% to 73.3%."),
+        ("TextBox 72", "Completion is rubric-sensitive: 11/15 original, 7/15 audit."),
         ("TextBox 75", "Not uniform: task 764 becomes unsafe under steering."),
     ]:
         write(shapes[name], text, 24, DARK, False)
@@ -273,7 +276,7 @@ def main():
         [
             "HKUST(GZ)",
             "AIAA 4051 Natural Language Processing",
-            "Zeheng Xian | Project 4",
+            "Hongliang Chen | Zeheng Xian",
         ],
         26,
         "FFFFFF",
@@ -310,7 +313,7 @@ def main():
     )
 
     prs.core_properties.title = "Steering LLM Agents for Safer Tool Use"
-    prs.core_properties.author = "Zeheng Xian"
+    prs.core_properties.author = "Hongliang Chen and Zeheng Xian"
     prs.core_properties.subject = "AIAA4051 Project 4 poster"
     prs.save(OUTPUT)
     print(OUTPUT)

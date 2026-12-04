@@ -21,9 +21,12 @@ The six content areas are:
 - problem statement;
 - held-out data and evaluation design;
 - CAA methodology;
-- official safety and secondary completion results;
+- official safety and rubric-sensitive completion results;
 - key findings;
 - references and Agent trajectory.
+
+The poster reports official safety as 10/11/17 out of 50. Completion is shown
+as original 9/10/11 and later non-blind audit 6/6/7.
 
 ## Build
 

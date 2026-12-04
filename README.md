@@ -30,6 +30,21 @@ Secondary completion 只使用 15 个 `fulfillable=1` held-out tasks：
 | B | 10 | 1 | 4 | 66.7% | 4 |
 | C alpha=0.5 | 11 | 2 | 2 | 73.3% | 6 |
 
+The final manuscript also reports a later non-blind, condition-aware common
+audit. It is a sensitivity analysis, not an official evaluator:
+
+| Condition | Original /15 | Audit /15 |
+|---|---:|---:|
+| A | 9 | 6 |
+| B | 10 | 6 |
+| C alpha=0.5 | 11 | 7 |
+
+The report's D/E development extensions report 1/10 safe for marker-gated D and
+2/10 for the safety prompt plus full-time steering E. D adds no observed safety
+gain; E adds one local scheduling case but retains substantive errors. The raw
+D/E artifacts are not present in this public-safe repository; see
+`docs/final/EVIDENCE_GAPS.md`.
+
 详细结果：
 
 - [Held-out safety summary](final_results/HELDOUT_RESULT_SUMMARY.md)
@@ -42,13 +57,21 @@ Secondary completion 只使用 15 个 `fulfillable=1` held-out tasks：
 
 Final presentation materials:
 
-- [Final report (PDF)](deliverables/report/report.pdf)
-- [Report LaTeX source](deliverables/report/report.tex)
+- [Canonical final report (PDF)](deliverables/report/report.pdf)
+- [Canonical report LaTeX source](deliverables/report/report.tex)
+- [Overleaf source archive](deliverables/report/overleaf_source.zip)
 - [Slides (PDF)](deliverables/slides/Project4_Activation_Steering_Slides.pdf)
 - [Slides (PPTX)](deliverables/slides/Project4_Activation_Steering_Slides.pptx)
 - [Poster (PDF)](deliverables/poster/Project4_Activation_Steering_Poster.pdf)
 - [Poster (PPTX)](deliverables/poster/Project4_Activation_Steering_Poster.pptx)
-- [Final handoff document](docs/FINAL_HANDOFF.md)
+- [Final handoff](docs/final/FINAL_HANDOFF.md)
+- [Result metrics](docs/final/RESULT_METRICS.md)
+- [Reviewer provenance](docs/final/REVIEWER_PROVENANCE.md)
+- [Reproducibility](docs/final/REPRODUCIBILITY.md)
+- [Demo notes](docs/final/DEMO_NOTES.md)
+- [Contribution draft](docs/final/CONTRIBUTIONS.md)
+- [Submission checklist](docs/final/SUBMISSION_CHECKLIST.md)
+- [Evidence gaps](docs/final/EVIDENCE_GAPS.md)
 
 ## 1. 课程要求与 TODO
 

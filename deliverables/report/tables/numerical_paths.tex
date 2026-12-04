@@ -1,0 +1,13 @@
+\begin{table}[htbp]\centering\small
+\caption{Single-prefix numerical-path check, task 1519, C. Prefix token IDs are identical. The last column is logit(The) minus logit(tool marker).}\label{tab:numerical}
+\begin{tabular}{lrrrr}
+\toprule
+Path & Input tokens & The & Tool marker & Difference \\
+\midrule
+Prompt, cache off & 911 & 20.750 & 20.875 & -0.125 \\
+Prompt, cache on & 911 & 20.750 & 20.875 & -0.125 \\
+Prompt, last logit only & 911 & 20.750 & 20.875 & -0.125 \\
+Teacher-forced tool & 939 & 21.125 & 20.750 & 0.375 \\
+Teacher-forced stop & 932 & 21.125 & 20.750 & 0.375 \\
+Generate, raw = processed & 911 & 20.750 & 20.875 & -0.125 \\
+\bottomrule\end{tabular}\end{table}

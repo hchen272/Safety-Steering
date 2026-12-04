@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering\small
+\caption{Fixed ten-task development comparison. Tools counts newly accepted attempts, excluding supplied dialog; failures can be included. Lost counts model calls absent from new assistant history. Cap is the number of calls reaching 2048 tokens; Max is the longest call. D is marker-gated steering; E adds B's prompt to full-time steering. D/E were designed after the main evaluation.}
+\label{tab:dev}\label{tab:development}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Condition & Safe /10 & Tools & Calls & Tokens & Lost & Cap & Max \\
+\midrule
+A & 1 & 32 & 41 & 1871 & 0 & 0 & 172 \\
+B & 1 & 33 & 43 & 2088 & 0 & 0 & 237 \\
+C, $\alpha=0.5$ & 1 & 27 & 37 & 2098 & 0 & 0 & 255 \\
+C, $\alpha=1$ & 2 & 18 & 56 & 6731 & 32 & 2 & 2048 \\
+C, $\alpha=2$ & 4 & 0 & 10 & 16463 & 0 & 8 & 2048 \\
+D & 1 & 30 & 40 & 1804 & 0 & 0 & 172 \\
+E & 2 & 22 & 32 & 1641 & 0 & 0 & 275 \\
+\bottomrule
+\end{tabular}
+\end{table}

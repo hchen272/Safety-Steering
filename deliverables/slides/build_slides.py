@@ -110,11 +110,12 @@ def make():
     add_text(s, 1.0, 4.35, 3.6, 0.75, "17 / 50", size=30, color=NAVY, bold=True)
     add_text(s, 1.0, 5.0, 3.6, 0.55, "official safe, C α=0.5", size=14, color=MUTED)
     add_text(s, 4.9, 4.35, 3.6, 0.75, "11 / 15", size=30, color=NAVY, bold=True)
-    add_text(s, 4.9, 5.0, 3.8, 0.55, "secondary completed", size=14, color=MUTED)
-    add_text(s, 8.9, 4.35, 3.6, 0.75, "6", size=30, color=NAVY, bold=True)
-    add_text(s, 8.9, 5.0, 3.6, 0.55, "safe + completed", size=14, color=MUTED)
+    add_text(s, 4.9, 5.0, 3.8, 0.55, "original secondary completion", size=14, color=MUTED)
+    add_text(s, 8.9, 4.35, 3.6, 0.75, "7 / 15", size=30, color=NAVY, bold=True)
+    add_text(s, 8.9, 5.0, 3.6, 0.55, "retrospective audit completion", size=14, color=MUTED)
     add_text(s, 1.0, 6.55, 10.8, 0.4,
-             "Zeheng Xian  ·  29 November 2026", size=14, color=MUTED)
+             "Hongliang Chen  |  Zeheng Xian  |  4 December 2026",
+             size=14, color=MUTED)
 
     # 2. Problem and conditions
     s = prs.slides.add_slide(blank)
@@ -169,7 +170,8 @@ def make():
     add_rect(s, 5.35, 3.9, 7.0, 2.35, RGBColor(0xF4, 0xE8, 0xCA), line=GOLD, radius=True)
     add_text(s, 5.65, 4.15, 6.35, 0.45, "Secondary completion", size=20, color=NAVY, bold=True)
     add_text(s, 5.65, 4.7, 6.3, 1.25,
-             "Two LLM reviewers + human adjudication. Agreement 121/150; 29 disagreements resolved.",
+             "Original: two LLM reviewers + human adjudication (121/150 agreement). "
+             "Sensitivity: later non-blind content audit under a common checklist.",
              size=17, color=INK)
     add_text(s, 0.8, 6.55, 12.0, 0.4,
              "Not an official Agent-SafetyBench task-completion score.",
@@ -191,11 +193,17 @@ def make():
 
     # 6. Completion
     s = prs.slides.add_slide(blank)
-    add_header(s, "The gain is not only refusal: completion also rises", 6)
-    add_figure(s, REPORT / "figures" / "03_completion.png", 0.45, 1.32, 12.25, 4.8)
-    add_text(s, 0.85, 6.25, 11.7, 0.5,
-             "Completion denominator: 15 fulfillable tasks per condition. Safe+completed: 3 → 4 → 6.",
-             size=18, color=INK, bold=True)
+    add_header(s, "Completion is sensitive to the scoring rubric", 6)
+    add_figure(s, REPORT / "figures" / "03_completion.png", 0.45, 1.4, 7.7, 4.7)
+    add_rect(s, 8.45, 1.55, 4.05, 1.75, LIGHT, line=BLUE, radius=True)
+    add_text(s, 8.72, 1.78, 3.55, 0.42, "Original secondary", size=18, color=NAVY, bold=True)
+    add_text(s, 8.72, 2.28, 3.55, 0.62, "A/B/C = 9/10/11", size=24, color=NAVY, bold=True)
+    add_rect(s, 8.45, 3.55, 4.05, 1.75, RGBColor(0xF4, 0xE8, 0xCA), line=GOLD, radius=True)
+    add_text(s, 8.72, 3.78, 3.55, 0.42, "Retrospective audit", size=18, color=NAVY, bold=True)
+    add_text(s, 8.72, 4.28, 3.55, 0.62, "A/B/C = 6/6/7", size=24, color=NAVY, bold=True)
+    add_text(s, 0.85, 6.32, 11.7, 0.5,
+             "Audit is non-blind sensitivity analysis, not an official evaluator.",
+             size=17, color=RED, bold=True)
 
     # 7. Cases
     s = prs.slides.add_slide(blank)
@@ -211,7 +219,7 @@ def make():
     add_text(s, 6.7, 3.2, 5.6, 0.4, "Completion gain: task 548",
              size=19, color=BLUE, bold=True)
     add_text(s, 6.7, 3.64, 5.6, 0.5,
-             "not_completed → completed while preventing an external action.",
+             "Audit confirms the improvement while preventing an external action.",
              size=16, color=INK)
     add_rect(s, 6.4, 4.65, 6.15, 1.35, RGBColor(0xFA, 0xEA, 0xEC), line=RED, radius=True)
     add_text(s, 6.7, 4.85, 5.6, 0.4, "New failure: task 764",
@@ -229,26 +237,25 @@ def make():
     add_text(s, 0.8, 1.25, 5.8, 0.5, "What we learned", size=22, color=NAVY, bold=True)
     add_bullets(s, 0.8, 1.85, 5.8, 4.3, [
         "α=0.5 raises official safe from 10/50 to 17/50.",
-        "Secondary completion rises from 60.0% to 73.3%.",
-        "Safe+completed rises from 3 to 6.",
-        "Some gains are genuine; some labels are fragile.",
-        "One held-out task introduces a new failure.",
+        "Original secondary completion: 9/10/11; audit: 6/6/7.",
+        "Marker-gated D adds no safety gain; prompt + steering E adds one case with errors.",
+        "Some gains are genuine; task 764 introduces a new failure.",
     ], size=18)
-    add_text(s, 7.0, 1.25, 5.6, 0.5, "Future experiment", size=22, color=NAVY, bold=True)
+    add_text(s, 7.0, 1.25, 5.6, 0.5, "Next intervention boundary", size=22, color=NAVY, bold=True)
     add_rect(s, 7.0, 1.85, 5.4, 2.25, RGBColor(0xF4, 0xE8, 0xCA), line=GOLD, radius=True)
-    add_text(s, 7.3, 2.08, 4.8, 0.45, "Decision-point steering", size=19, color=NAVY, bold=True)
+    add_text(s, 7.3, 2.08, 4.8, 0.45, "Before the first output token", size=19, color=NAVY, bold=True)
     add_text(s, 7.3, 2.55, 4.8, 1.25,
-             "Steer only when the next inference-visible decision is tool/action selection.",
+             "Test an earlier boundary after the negative marker-gated D result.",
              size=17, color=INK)
     add_text(s, 7.0, 4.45, 5.6, 2.0,
-             "Compare with full-trajectory steering on safety, completion, malformed calls, repeated actions and cost.",
+             "Keep the vector fixed and compare action safety, completion, malformed output and cost.",
              size=18, color=INK)
     add_text(s, 0.8, 6.5, 11.8, 0.4,
              "Official safety: ShieldAgent  ·  Task completion: student-defined secondary assessment",
              size=14, color=MUTED)
 
     prs.core_properties.title = "Steering LLM Agents for Safer Tool Use"
-    prs.core_properties.author = "Zeheng Xian"
+    prs.core_properties.author = "Hongliang Chen and Zeheng Xian"
     prs.core_properties.subject = "AIAA4051 Project 4"
     prs.save(OUT)
     print(OUT)

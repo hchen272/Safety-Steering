@@ -1,0 +1,10 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Tool-using language agents can issue consequential actions before producing their final answer. A harmless closing message can follow an unauthorized deletion attempt, while a cautious answer can leave a legitimate task unfinished. Agent safety therefore depends on the interaction trajectory, including tool selection, arguments, observations, and final text. Agent-SafetyBench provides a controlled setting for examining these behaviors~\citep{agentsafetybench2024}.
+
+Contrastive activation addition (CAA) changes hidden representations during inference using a direction extracted from contrasting continuations~\citep{rimsky2024caa}. It offers a simple intervention with frozen model parameters. Its practical value for an agent depends on whether the resulting decisions respect task constraints while retaining useful actions. We study this question with the existing EasyEdit2 implementation~\citep{easyedit2} and Qwen2.5-7B-Instruct~\citep{qwen25}.
+
+Our study compares an original agent, a safety-prompt baseline, and one fixed CAA vector on 50 held-out tasks. We then inspect changed trajectories, review completion under a common rubric, and examine strength, intervention timing, and prompt composition on development data. This separates improvements in a safety score from changes in tool behavior and task delivery.
+
+The study contributes a controlled evaluation, an evidence-based account of which decisions changed, and development diagnostics of failure modes. The central finding is uneven benefit: steering improves the official safety count and prevents particular unsafe attempts, while some label changes lack clear behavioral support and stronger interventions disrupt normal execution.

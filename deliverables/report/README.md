@@ -1,20 +1,20 @@
 # Final Report
 
-## Deliverables
+The canonical report candidate is the 13-page Overleaf revision.
 
-- `report.tex`: editable LaTeX source.
-- `report.pdf`: compiled five-page report.
-- `figures/`: shared safety, completion, method and case figures.
-- `build_report_assets.py`: reproducible figure generator.
-- `case_analysis.csv`: Phase 2 case table.
-- `case_review.md`: Phase 2 case discussion.
+- `report.tex`: canonical editable LaTeX entry point.
+- `report.pdf`: canonical 13-page compiled report.
+- `overleaf_source.zip`: upload-ready source archive.
+- `sec/`, `tables/`, `appendices/`: report source.
+- `figures/`: shared report and presentation figures.
+- `legacy_5page/`: preserved earlier five-page report for provenance.
 
 ## Build
 
 ```powershell
-python build_report_assets.py
 latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex
 ```
 
 The report distinguishes the official ShieldAgent safety result from the
-student-defined secondary task-completion assessment.
+student-defined secondary task-completion assessment. It reports original
+completion as 9/10/11 and the later non-blind common audit as 6/6/7.
